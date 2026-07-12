@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Dallas Mavericks - Perfil Completo</title>
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css"> 
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.0.2/dist/leaflet.css">
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.0.2/dist/leaflet.js"></script>
+
+    <style>
+        .navbar-espn { background-color: #ff0000; border: none; min-height: 50px; }
+        .navbar-espn .navbar-brand { color: white !important; font-weight: bold; font-style: italic; text-transform: uppercase; }
+        .navbar-espn .nav > li > a { color: white !important; font-weight: bold; text-transform: uppercase; font-size: 13px; }
+        body { padding-top: 80px; background-color: #ffffff; color: #333; }
+        
+        .team-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .team-info-left { display: flex; align-items: center; }
+        .team-logo-main { width: 70px; margin-right: 20px; }
+        .championships-badge { text-align: right; }
+        .championships-count { font-size: 32px; font-weight: bold; color: #00538C; line-height: 1; }
+        .championships-label { font-size: 11px; text-transform: uppercase; color: #999; font-weight: bold; }
+
+        .stats-bar { background-color: #f8f9fa; border-radius: 4px; padding: 15px; margin-bottom: 30px; display: flex; justify-content: space-around; border: 1px solid #eee; }
+        .stat-item { text-align: center; }
+        .stat-value { font-size: 20px; font-weight: bold; display: block; }
+        .stat-label { font-size: 11px; color: #777; text-transform: uppercase; }
+
+        .roster-table thead th { font-size: 11px; text-transform: uppercase; color: #555; border-bottom: 2px solid #ddd !important; }
+        .roster-table tbody td { vertical-align: middle !important; font-size: 13px; border-top: 1px solid #eee !important; }
+        .player-headshot { width: 40px; height: 40px; border-radius: 50%; margin-right: 10px; background-color: #f0f0f0; object-fit: cover; }
+        .player-name { font-weight: bold; color: #00538C; text-decoration: none; }
+        
+        .section-title { font-weight: bold; text-transform: uppercase; font-size: 16px; margin-bottom: 15px; border-bottom: 2px solid #00538C; display: inline-block; padding-bottom: 3px; }
+        .arena-map { height: 350px; width: 100%; border: 1px solid #ddd; border-radius: 4px; }
+
+        /* Estilos do Conversor */
+        .btn-convert { margin-left: 8px; border-radius: 50%; color: #00538C; border: 1px solid #ddd; padding: 2px 6px; transition: 0.3s; }
+        .btn-convert:hover { background-color: #00538C; color: white; border-color: #00538C; }
+        .unit-converted { color: #00538C; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-fixed-top navbar-espn">
+        <div class="container">
+            <div class="navbar-header"><a class="navbar-brand" href="../index.html">VOSSA LEAGUE</a></div>
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="../standings.html">Standings</a></li>
+                    <li><a href="../leaders.html">League Leaders</a></li>
+                    <li class="active"><a href="../equipas.html">Equipas</a></li>
+                    <li><a href="../about.html">About</a></li> 
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="team-header-flex">
+            <div class="team-info-left">
+                <img src="../images/mavericks.png" alt="Mavericks" class="team-logo-main">
+                <h1 style="font-weight: bold; margin: 0;">Dallas Mavericks</h1>
+            </div>
+            <div class="championships-badge">
+                <span class="championships-count">1</span><br>
+                <span class="championships-label">NBA Championship (2011)</span>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item"><span class="stat-value">50-32</span><span class="stat-label">W-L (Last Season)</span></div>
+            <div class="stat-item"><span class="stat-value">117.9</span><span class="stat-label">Points Per Game</span></div>
+            <div class="stat-item"><span class="stat-value">115.6</span><span class="stat-label">Opp Points PG</span></div>
+            <div class="stat-item"><span class="stat-value">+2.3</span><span class="stat-label">Point Diff</span></div>
+            <div class="stat-item"><span class="stat-value">AAC</span><span class="stat-label">Home Arena</span></div>
+        </div>
+
+        <div class="row" style="margin-bottom: 40px;">
+            <div class="col-md-6">
+                <h3 class="section-title">Figuras Históricas</h3>
+                <div class="list-group">
+                    <div class="list-group-item"><h4>Dirk Nowitzki</h4><p>O maior ícone da franquia, MVP de 2007 e líder absoluto no título de 2011.</p></div>
+                    <div class="list-group-item"><h4>Luka Dončić</h4><p>A superestrela atual, recordista de triplos-duplos e líder da equipa até às Finais de 2024.</p></div>
+                    <div class="list-group-item"><h4>Jason Kidd</h4><p>Base principal do título de 2011 e atual treinador principal da equipa.</p></div> 
+                    <div class="list-group-item"><h4>Rolando Blackman</h4><p>Quatro vezes All-Star e um dos maiores marcadores da história dos Mavs nos anos 80.</p></div> 
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h3 class="section-title">American Airlines Center</h3>
+                <div id="mavsMap" class="arena-map"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="section-title">Team Roster (2024-25 Season)</h3>
+                <div class="table-responsive">
+                    <table class="table roster-table">
+                        <thead>
+                            <tr><th>NAME</th><th>POS</th><th>NUM</th><th class="text-right">HT / WT (ft/lbs)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><img src="../images/players/western/doncic.png" class="player-headshot"><a href="#" class="player-name">Luka Doncic</a></td><td>G</td><td>77</td><td class="text-right"><span class="units">6' 7", 230 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/irving.png" class="player-headshot"><a href="#" class="player-name">Kyrie Irving</a></td><td>G</td><td>11</td><td class="text-right"><span class="units">6' 2", 195 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/thompson1.png" class="player-headshot"><a href="#" class="player-name">Klay Thompson</a></td><td>G/F</td><td>31</td><td class="text-right"><span class="units">6' 6", 220 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/washington.png" class="player-headshot"><a href="#" class="player-name">P.J. Washington</a></td><td>F</td><td>25</td><td class="text-right"><span class="units">6' 7", 230 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/lively.png" class="player-headshot"><a href="#" class="player-name">Dereck Lively II</a></td><td>C</td><td>2</td><td class="text-right"><span class="units">7' 1", 230 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/gafford.png" class="player-headshot"><a href="#" class="player-name">Daniel Gafford</a></td><td>C</td><td>21</td><td class="text-right"><span class="units">6' 10", 234 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/marshall.png" class="player-headshot"><a href="#" class="player-name">Naji Marshall</a></td><td>F</td><td>13</td><td class="text-right"><span class="units">6' 7", 220 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/grimes.png" class="player-headshot"><a href="#" class="player-name">Quentin Grimes</a></td><td>G</td><td>5</td><td class="text-right"><span class="units">6' 5", 210 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/dinwiddie.png" class="player-headshot"><a href="#" class="player-name">Spencer Dinwiddie</a></td><td>G</td><td>26</td><td class="text-right"><span class="units">6' 5", 215 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/hardy.png" class="player-headshot"><a href="#" class="player-name">Jaden Hardy</a></td><td>G</td><td>1</td><td class="text-right"><span class="units">6' 3", 198 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/kleber.png" class="player-headshot"><a href="#" class="player-name">Maxi Kleber</a></td><td>F</td><td>42</td><td class="text-right"><span class="units">6' 10", 240 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/exum.png" class="player-headshot"><a href="#" class="player-name">Dante Exum</a></td><td>G</td><td>0</td><td class="text-right"><span class="units">6' 5", 214 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/powell1.png" class="player-headshot"><a href="#" class="player-name">Dwight Powell</a></td><td>C</td><td>7</td><td class="text-right"><span class="units">6' 10", 240 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/prosper.png" class="player-headshot"><a href="#" class="player-name">O.M. Prosper</a></td><td>F</td><td>8</td><td class="text-right"><span class="units">6' 7", 230 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var map = new L.Map("mavsMap", {center: [32.7905, -96.8103], zoom: 15});
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+        var icone = L.icon({ iconUrl: '../images/mavericks.png', iconSize: [40, 40], iconAnchor: [20, 40] });
+        L.marker([32.7905, -96.8103], {icon: icone}).addTo(map).bindPopup("<b>American Airlines Center</b>").openPopup();
+    </script>
+
+    <script src="../js/convert.js"></script>
+
+</body>
+</html>

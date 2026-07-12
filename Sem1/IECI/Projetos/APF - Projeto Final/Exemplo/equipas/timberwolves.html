@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Minnesota Timberwolves - Perfil Completo</title>
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css"> 
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.0.2/dist/leaflet.css">
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.0.2/dist/leaflet.js"></script>
+
+    <style>
+        .navbar-espn { background-color: #ff0000; border: none; min-height: 50px; }
+        .navbar-espn .navbar-brand { color: white !important; font-weight: bold; font-style: italic; text-transform: uppercase; }
+        .navbar-espn .nav > li > a { color: white !important; font-weight: bold; text-transform: uppercase; font-size: 13px; }
+        body { padding-top: 80px; background-color: #ffffff; color: #333; }
+        
+        .team-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .team-info-left { display: flex; align-items: center; }
+        .team-logo-main { width: 70px; margin-right: 20px; }
+        .championships-badge { text-align: right; }
+        .championships-count { font-size: 32px; font-weight: bold; color: #0C2340; line-height: 1; }
+        .championships-label { font-size: 11px; text-transform: uppercase; color: #999; font-weight: bold; }
+
+        .stats-bar { background-color: #f8f9fa; border-radius: 4px; padding: 15px; margin-bottom: 30px; display: flex; justify-content: space-around; border: 1px solid #eee; }
+        .stat-item { text-align: center; }
+        .stat-value { font-size: 20px; font-weight: bold; display: block; }
+        .stat-label { font-size: 11px; color: #777; text-transform: uppercase; }
+
+        .roster-table thead th { font-size: 11px; text-transform: uppercase; color: #555; border-bottom: 2px solid #ddd !important; }
+        .roster-table tbody td { vertical-align: middle !important; font-size: 13px; border-top: 1px solid #eee !important; }
+        .player-headshot { width: 40px; height: 40px; border-radius: 50%; margin-right: 10px; background-color: #f0f0f0; object-fit: cover; }
+        .player-name { font-weight: bold; color: #0C2340; text-decoration: none; }
+        
+        .section-title { font-weight: bold; text-transform: uppercase; font-size: 16px; margin-bottom: 15px; border-bottom: 2px solid #78BE20; display: inline-block; padding-bottom: 3px; }
+        .arena-map { height: 350px; width: 100%; border: 1px solid #ddd; border-radius: 4px; }
+
+        /* Estilos do Conversor */
+        .btn-convert { margin-left: 8px; border-radius: 50%; color: #0C2340; border: 1px solid #ddd; padding: 2px 6px; transition: 0.3s; }
+        .btn-convert:hover { background-color: #0C2340; color: white; border-color: #0C2340; }
+        .unit-converted { color: #0C2340; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-fixed-top navbar-espn">
+        <div class="container">
+            <div class="navbar-header"><a class="navbar-brand" href="../index.html">VOSSA LEAGUE</a></div>
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="../standings.html">Standings</a></li>
+                    <li><a href="../leaders.html">League Leaders</a></li>
+                    <li class="active"><a href="../equipas.html">Equipas</a></li>
+                    <li><a href="../about.html">About</a></li> 
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="team-header-flex">
+            <div class="team-info-left">
+                <img src="../images/timberwolves.png" alt="Timberwolves" class="team-logo-main">
+                <h1 style="font-weight: bold; margin: 0;">Minnesota Timberwolves</h1>
+            </div>
+            <div class="championships-badge">
+                <span class="championships-count">0</span><br>
+                <span class="championships-label">NBA Championships</span>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item"><span class="stat-value">56-26</span><span class="stat-label">W-L (Last Season)</span></div>
+            <div class="stat-item"><span class="stat-value">113.0</span><span class="stat-label">Points Per Game</span></div>
+            <div class="stat-item"><span class="stat-value">106.5</span><span class="stat-label">Opp Points PG</span></div>
+            <div class="stat-item"><span class="stat-value">+6.5</span><span class="stat-label">Point Diff</span></div>
+            <div class="stat-item"><span class="stat-value">30-11</span><span class="stat-label">Home Record</span></div>
+        </div>
+
+        <div class="row" style="margin-bottom: 40px;">
+            <div class="col-md-6">
+                <h3 class="section-title">Figuras Históricas</h3>
+                <div class="list-group">
+                    <div class="list-group-item"><h4>Kevin Garnett</h4><p>O "Big Ticket", MVP de 2004 e maior lenda da história da franquia.</p></div>
+                    <div class="list-group-item"><h4>Anthony Edwards</h4><p>"Ant-Man", a superestrela atual que liderou a equipa às Finais de Conferência em 2024.</p></div>
+                    <div class="list-group-item"><h4>Kevin Love</h4><p>Uma máquina de duplos-duplos e recordista de ressaltos durante a sua era em Minnesota.</p></div> 
+                    <div class="list-group-item"><h4>Rudy Gobert</h4><p>O âncora defensiva e 4 vezes Defensor do Ano (DPOY) da NBA.</p></div> 
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h3 class="section-title">Target Center</h3>
+                <div id="wolvesMap" class="arena-map"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="section-title">Team Roster (2024-25)</h3>
+                <div class="table-responsive">
+                    <table class="table roster-table">
+                        <thead>
+                            <tr><th>NAME</th><th>POS</th><th>NUM</th><th class="text-right">HT / WT (ft/lbs)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><img src="../images/players/western/edwards.png" class="player-headshot"><a href="#" class="player-name">Anthony Edwards</a></td><td>G</td><td>5</td><td class="text-right"><span class="units">6' 4", 225 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/randle.png" class="player-headshot"><a href="#" class="player-name">Julius Randle</a></td><td>F</td><td>30</td><td class="text-right"><span class="units">6' 8", 250 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/gobert.png" class="player-headshot"><a href="#" class="player-name">Rudy Gobert</a></td><td>C</td><td>27</td><td class="text-right"><span class="units">7' 1", 258 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/mcdaniels.png" class="player-headshot"><a href="#" class="player-name">Jaden McDaniels</a></td><td>F</td><td>3</td><td class="text-right"><span class="units">6' 9", 185 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/conley.png" class="player-headshot"><a href="#" class="player-name">Mike Conley</a></td><td>G</td><td>10</td><td class="text-right"><span class="units">6' 0", 175 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/reid.png" class="player-headshot"><a href="#" class="player-name"> Naz Reid</a></td><td>F/C</td><td>11</td><td class="text-right"><span class="units">6' 9", 264 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/divincenzo.png" class="player-headshot"><a href="#" class="player-name">Donte DiVincenzo</a></td><td>G</td><td>0</td><td class="text-right"><span class="units">6' 4", 203 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/walker.png" class="player-headshot"><a href="#" class="player-name">N. Alexander-Walker</a></td><td>G</td><td>9</td><td class="text-right"><span class="units">6' 5", 205 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/dillingham.png" class="player-headshot"><a href="#" class="player-name">Rob Dillingham</a></td><td>G</td><td>4</td><td class="text-right"><span class="units">6' 1", 164 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/shannon.png" class="player-headshot"><a href="#" class="player-name">T. Shannon Jr.</a></td><td>G/F</td><td>00</td><td class="text-right"><span class="units">6' 6", 219 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/ingles.png" class="player-headshot"><a href="#" class="player-name">Joe Ingles</a></td><td>F/G</td><td>7</td><td class="text-right"><span class="units">6' 9", 220 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/garza.png" class="player-headshot"><a href="#" class="player-name">Luka Garza</a></td><td>C</td><td>55</td><td class="text-right"><span class="units">6' 10", 243 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/minott.png" class="player-headshot"><a href="#" class="player-name">Josh Minott</a></td><td>F</td><td>8</td><td class="text-right"><span class="units">6' 8", 205 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/miller.png" class="player-headshot"><a href="#" class="player-name">Leonard Miller</a></td><td>F</td><td>33</td><td class="text-right"><span class="units">6' 10", 221 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var map = new L.Map("wolvesMap", {center: [44.9795, -93.2761], zoom: 15});
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+        var icone = L.icon({ iconUrl: '../images/timberwolves.png', iconSize: [40, 40], iconAnchor: [20, 40] });
+        L.marker([44.9795, -93.2761], {icon: icone}).addTo(map).bindPopup("<b>Target Center</b>").openPopup();
+    </script>
+
+    <script src="../js/convert.js"></script>
+
+</body>
+</html>

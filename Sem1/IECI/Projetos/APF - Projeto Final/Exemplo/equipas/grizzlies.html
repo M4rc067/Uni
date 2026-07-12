@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Memphis Grizzlies - Perfil Completo</title>
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css"> 
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.0.2/dist/leaflet.css">
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.0.2/dist/leaflet.js"></script>
+
+    <style>
+        .navbar-espn { background-color: #ff0000; border: none; min-height: 50px; }
+        .navbar-espn .navbar-brand { color: white !important; font-weight: bold; font-style: italic; text-transform: uppercase; }
+        .navbar-espn .nav > li > a { color: white !important; font-weight: bold; text-transform: uppercase; font-size: 13px; }
+        body { padding-top: 80px; background-color: #ffffff; color: #333; }
+        
+        .team-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .team-info-left { display: flex; align-items: center; }
+        .team-logo-main { width: 70px; margin-right: 20px; }
+        .championships-badge { text-align: right; }
+        .championships-count { font-size: 32px; font-weight: bold; color: #5D76A9; line-height: 1; } /* Azul Grizzlies */
+        .championships-label { font-size: 11px; text-transform: uppercase; color: #999; font-weight: bold; }
+
+        .stats-bar { background-color: #f8f9fa; border-radius: 4px; padding: 15px; margin-bottom: 30px; display: flex; justify-content: space-around; border: 1px solid #eee; }
+        .stat-item { text-align: center; }
+        .stat-value { font-size: 20px; font-weight: bold; display: block; }
+        .stat-label { font-size: 11px; color: #777; text-transform: uppercase; }
+
+        .roster-table thead th { font-size: 11px; text-transform: uppercase; color: #555; border-bottom: 2px solid #ddd !important; }
+        .roster-table tbody td { vertical-align: middle !important; font-size: 13px; border-top: 1px solid #eee !important; }
+        .player-headshot { width: 40px; height: 40px; border-radius: 50%; margin-right: 10px; background-color: #f0f0f0; object-fit: cover; }
+        .player-name { font-weight: bold; color: #12173F; text-decoration: none; }
+        
+        .section-title { font-weight: bold; text-transform: uppercase; font-size: 16px; margin-bottom: 15px; border-bottom: 2px solid #00B2A9; display: inline-block; padding-bottom: 3px; }
+        .arena-map { height: 350px; width: 100%; border: 1px solid #ddd; border-radius: 4px; }
+
+        /* Estilos do Conversor */
+        .btn-convert { margin-left: 8px; border-radius: 50%; color: #5D76A9; border: 1px solid #ddd; padding: 2px 6px; transition: 0.3s; }
+        .btn-convert:hover { background-color: #5D76A9; color: white; border-color: #5D76A9; }
+        .unit-converted { color: #5D76A9; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-fixed-top navbar-espn">
+        <div class="container">
+            <div class="navbar-header"><a class="navbar-brand" href="../index.html">VOSSA LEAGUE</a></div>
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="../standings.html">Standings</a></li>
+                    <li><a href="../leaders.html">League Leaders</a></li>
+                    <li class="active"><a href="../equipas.html">Equipas</a></li>
+                    <li><a href="../about.html">About</a></li> 
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="team-header-flex">
+            <div class="team-info-left">
+                <img src="../images/grizzlies.png" alt="Grizzlies" class="team-logo-main">
+                <h1 style="font-weight: bold; margin: 0;">Memphis Grizzlies</h1>
+            </div>
+            <div class="championships-badge">
+                <span class="championships-count">0</span><br>
+                <span class="championships-label">NBA Championships</span>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item"><span class="stat-value">27-55</span><span class="stat-label">W-L (Last Season)</span></div>
+            <div class="stat-item"><span class="stat-value">105.8</span><span class="stat-label">Points Per Game</span></div>
+            <div class="stat-item"><span class="stat-value">112.8</span><span class="stat-label">Opp Points PG</span></div>
+            <div class="stat-item"><span class="stat-value">-7.0</span><span class="stat-label">Point Diff</span></div>
+            <div class="stat-item"><span class="stat-value">FedExForum</span><span class="stat-label">Home Arena</span></div>
+        </div>
+
+        <div class="row" style="margin-bottom: 40px;">
+            <div class="col-md-6">
+                <h3 class="section-title">Figuras Históricas</h3>
+                <div class="list-group">
+                    <div class="list-group-item"><h4>Marc Gasol</h4><p>O âncora da era "Grit and Grind" e ex-Defensor do Ano (DPOY).</p></div>
+                    <div class="list-group-item"><h4>Mike Conley</h4><p>O maestro e líder histórico em jogos e assistências da franquia.</p></div>
+                    <div class="list-group-item"><h4>Zach Randolph</h4><p>"Z-Bo", a personificação da raça e força bruta em Memphis.</p></div> 
+                    <div class="list-group-item"><h4>Tony Allen</h4><p>O mestre do "First Team All-Defense" e coração defensivo da equipa.</p></div> 
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h3 class="section-title">FedExForum</h3>
+                <div id="grizzliesMap" class="arena-map"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="section-title">Team Roster (2024-25)</h3>
+                <div class="table-responsive">
+                    <table class="table roster-table">
+                        <thead>
+                            <tr><th>NAME</th><th>POS</th><th>NUM</th><th class="text-right">HT / WT (ft/lbs)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><img src="../images/players/western/morant.png" class="player-headshot"><a href="#" class="player-name">Ja Morant</a></td><td>G</td><td>12</td><td class="text-right"><span class="units">6' 2", 174 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/jackson.png" class="player-headshot"><a href="#" class="player-name">Jaren Jackson Jr.</a></td><td>F/C</td><td>13</td><td class="text-right"><span class="units">6' 10", 242 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/bane.png" class="player-headshot"><a href="#" class="player-name">Desmond Bane</a></td><td>G</td><td>22</td><td class="text-right"><span class="units">6' 5", 215 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/smart.png" class="player-headshot"><a href="#" class="player-name">Marcus Smart</a></td><td>G</td><td>36</td><td class="text-right"><span class="units">6' 3", 220 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/edey.png" class="player-headshot"><a href="#" class="player-name">Zach Edey</a></td><td>C</td><td>14</td><td class="text-right"><span class="units">7' 4", 300 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/clarke.png" class="player-headshot"><a href="#" class="player-name">Brandon Clarke</a></td><td>F</td><td>15</td><td class="text-right"><span class="units">6' 8", 210 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/kennard.png" class="player-headshot"><a href="#" class="player-name">Luke Kennard</a></td><td>G</td><td>10</td><td class="text-right"><span class="units">6' 5", 206 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/jackson.png" class="player-headshot"><a href="#" class="player-name">GG Jackson II</a></td><td>F</td><td>45</td><td class="text-right"><span class="units">6' 9", 210 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/aldama.png" class="player-headshot"><a href="#" class="player-name">Santi Aldama</a></td><td>F</td><td>7</td><td class="text-right"><span class="units">7' 0", 215 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/williams1.png" class="player-headshot"><a href="#" class="player-name">Vince Williams Jr.</a></td><td>G</td><td>5</td><td class="text-right"><span class="units">6' 4", 205 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/laravia.png" class="player-headshot"><a href="#" class="player-name">Jake LaRavia</a></td><td>F</td><td>3</td><td class="text-right"><span class="units">6' 7", 235 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/konchar.png" class="player-headshot"><a href="#" class="player-name">John Konchar</a></td><td>G</td><td>46</td><td class="text-right"><span class="units">6' 5", 210 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/wells.png" class="player-headshot"><a href="#" class="player-name">Jaylen Wells</a></td><td>F</td><td>0</td><td class="text-right"><span class="units">6' 8", 205 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var map = new L.Map("grizzliesMap", {center: [35.1382, -90.0507], zoom: 15});
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+        var icone = L.icon({ iconUrl: '../images/grizzlies.png', iconSize: [40, 40], iconAnchor: [20, 40] });
+        L.marker([35.1382, -90.0507], {icon: icone}).addTo(map).bindPopup("<b>FedExForum</b>").openPopup();
+    </script>
+
+    <script src="../js/convert.js"></script>
+
+</body>
+</html>

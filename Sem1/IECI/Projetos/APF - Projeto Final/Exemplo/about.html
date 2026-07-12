@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Autores - VOSSA LEAGUE</title>
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css"> 
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+
+    <style>
+        .navbar-espn {
+            background-color: #ff0000;
+            border: none;
+            min-height: 50px;
+        }
+        .navbar-espn .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+            font-style: italic;
+            text-transform: uppercase;
+        }
+        .navbar-espn .nav > li > a {
+            color: white !important;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+        .navbar-espn .nav > li > a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        body { padding-top: 80px; background-color: #f4f4f4; }
+        .footer-info { background: white; padding: 20px; border-top: 3px solid #ff0000; margin-top: 40px; }
+
+        /* Estilo das Caixas dos Autores e Introdução */
+        .author-box {
+            background: white;
+            padding: 25px;
+            border-radius: 4px;
+            border-bottom: 3px solid #ff0000;
+            margin-bottom: 30px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            display: flex; /* Para alinhar imagem e texto lado a lado */
+            align-items: center;
+        }
+
+        .intro-box {
+            background: white;
+            padding: 25px;
+            border-radius: 4px;
+            border-bottom: 3px solid #ff0000;
+            margin-bottom: 30px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .author-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%; /* Imagem circular */
+            border: 3px solid #ff0000;
+            margin-right: 25px;
+            object-fit: cover;
+        }
+
+        .author-info h3 {
+            margin-top: 0;
+            color: #333;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 20px;
+        }
+        
+        .author-info p {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .nmec-label {
+            color: #ff0000;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        /* Caixinhas de Rodapé */
+        .info-box {
+            background: white;
+            padding: 20px;
+            border-radius: 4px;
+            border-bottom: 3px solid #ff0000;
+            margin-bottom: 20px;
+            text-align: center;
+            min-height: 140px;
+        }
+        .info-box h4 {
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #333;
+            font-size: 14px;
+        }
+        .info-box .glyphicon {
+            font-size: 24px;
+            color: #ff0000;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-fixed-top navbar-espn">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#main-nav">
+                    <span class="icon-bar" style="background-color: white;"></span>
+                    <span class="icon-bar" style="background-color: white;"></span>
+                    <span class="icon-bar" style="background-color: white;"></span>
+                </button>
+                <a class="navbar-brand" href="index.html">VOSSA LEAGUE</a>
+            </div>
+
+            <div class="collapse navbar-collapse" id="main-nav">
+                <ul class="nav navbar-nav">
+                    <li><a href="index.html">Início</a></li>
+                    <li><a href="standings.html">Standings</a></li>
+                    <li><a href="leaders.html">League Leaders</a></li>
+                    <li><a href="equipas.html">Equipas</a></li>
+                    <li class="active"><a href="about.html">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        
+        <div class="page-header" style="border-bottom: 1px solid #ff0000;">
+            <h1>Autores <small>VOSSA LEAGUE - Grupo 12</small></h1>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="intro-box">
+                    <h3 style="margin-top:0; color: #ff0000; font-weight: bold; text-transform: uppercase;">
+                        <span class="glyphicon glyphicon-info-sign"></span> Sobre o projeto
+                    </h3>
+                    <p style="font-size: 15px; line-height: 1.6; color: #666;">
+                        Este projeto foi criado no âmbito da disciplina de Introdução à Engenharia de Computadores e Informática. O nosso tópico foi escolhido por nós como o Basquete mais relacionado para a NBA então, com inspiração em portais de estatísticas desportivas, <strong>criamos o nosso próprio portal</strong>. Mas este portal não é só a nossa league, é também a <strong>VOSSA LEAGUE</strong>. <strong>(Todas as informações foram retiradas do site ESPN e do nosso conhecimento na área abordada)</strong>.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="author-box">
+                    <img src="images/133031.png" alt="Marco Oliveira" class="author-img">
+                    <div class="author-info">
+                        <h3>Marco Oliveira</h3>
+                        <p class="nmec-label">nMec: 133031</p>
+                        <p>Responsável pela criação da estrutura do trabalho, leaders.html e index.html, últimas alterações no about.html, responsável pelas equipas do oeste, protótipo de equipas.html, tal como correção de alguns erros. (50% da contribuição)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div class="author-box">
+                    <img src="images/131349.png" alt="Daniel Fernandes" class="author-img">
+                    <div class="author-info">
+                        <h3>Daniel Fernandes</h3>
+                        <p class="nmec-label">nMec: 131349</p>
+                        <p>Responsável pela criação de standings.html e about.html, correção dos rosters, responsável pelas equipas de este, adição das imagens dos jogadores e criação do conversor de altura e peso. (50% da contribuição)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h4 style="margin-top: 30px; margin-bottom: 20px; font-weight: bold; border-left: 5px solid #ff0000; padding-left: 10px;">
+            Dados Institucionais
+        </h4>
+
+        <div class="row">
+            <div class="col-md-4">
+                <div class="info-box">
+                    <span class="glyphicon glyphicon-education"></span>
+                    <h4>Coordenador</h4>
+                    <p>Prof. António Manuel Adrego</p> 
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-box">
+                    <span class="glyphicon glyphicon-book"></span>
+                    <h4>Unidade Curricular</h4>
+                    <p>Introdução à Engenharia de Computadores e Informática (IECI)</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="info-box">
+                    <span class="glyphicon glyphicon-home"></span>
+                    <h4>Instituição</h4>
+                    <p>DETI - Universidade de Aveiro</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer-info text-center">
+        <div class="container">
+            <p>&copy; 2025 - Projeto Final IECI - DETI UA</p>
+        </div>
+    </footer>
+
+</body>
+</html>

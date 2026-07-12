@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Phoenix Suns - Perfil Completo</title>
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css"> 
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.0.2/dist/leaflet.css">
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.0.2/dist/leaflet.js"></script>
+
+    <style>
+        .navbar-espn { background-color: #ff0000; border: none; min-height: 50px; }
+        .navbar-espn .navbar-brand { color: white !important; font-weight: bold; font-style: italic; text-transform: uppercase; }
+        .navbar-espn .nav > li > a { color: white !important; font-weight: bold; text-transform: uppercase; font-size: 13px; }
+        body { padding-top: 80px; background-color: #ffffff; color: #333; }
+        
+        .team-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .team-info-left { display: flex; align-items: center; }
+        .team-logo-main { width: 70px; margin-right: 20px; }
+        .championships-badge { text-align: right; }
+        .championships-count { font-size: 32px; font-weight: bold; color: #E56020; line-height: 1; }
+        .championships-label { font-size: 11px; text-transform: uppercase; color: #999; font-weight: bold; }
+
+        .stats-bar { background-color: #f8f9fa; border-radius: 4px; padding: 15px; margin-bottom: 30px; display: flex; justify-content: space-around; border: 1px solid #eee; }
+        .stat-item { text-align: center; }
+        .stat-value { font-size: 20px; font-weight: bold; display: block; }
+        .stat-label { font-size: 11px; color: #777; text-transform: uppercase; }
+
+        .roster-table thead th { font-size: 11px; text-transform: uppercase; color: #555; border-bottom: 2px solid #ddd !important; }
+        .roster-table tbody td { vertical-align: middle !important; font-size: 13px; border-top: 1px solid #eee !important; }
+        .player-headshot { width: 40px; height: 40px; border-radius: 50%; margin-right: 10px; background-color: #f0f0f0; object-fit: cover; }
+        .player-name { font-weight: bold; color: #1D1160; text-decoration: none; }
+        
+        .section-title { font-weight: bold; text-transform: uppercase; font-size: 16px; margin-bottom: 15px; border-bottom: 2px solid #E56020; display: inline-block; padding-bottom: 3px; }
+        .arena-map { height: 350px; width: 100%; border: 1px solid #ddd; border-radius: 4px; }
+
+        /* Estilos do Conversor */
+        .btn-convert { margin-left: 8px; border-radius: 50%; color: #E56020; border: 1px solid #ddd; padding: 2px 6px; transition: 0.3s; }
+        .btn-convert:hover { background-color: #E56020; color: white; border-color: #E56020; }
+        .unit-converted { color: #E56020; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-fixed-top navbar-espn">
+        <div class="container">
+            <div class="navbar-header"><a class="navbar-brand" href="../index.html">VOSSA LEAGUE</a></div>
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="../standings.html">Standings</a></li>
+                    <li><a href="../leaders.html">League Leaders</a></li>
+                    <li class="active"><a href="../equipas.html">Equipas</a></li>
+                    <li><a href="../about.html">About</a></li> 
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="team-header-flex">
+            <div class="team-info-left">
+                <img src="../images/suns.png" alt="Suns" class="team-logo-main">
+                <h1 style="font-weight: bold; margin: 0;">Phoenix Suns</h1>
+            </div>
+            <div class="championships-badge">
+                <span class="championships-count">0</span><br>
+                <span class="championships-label">NBA Championships</span>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item"><span class="stat-value">49-33</span><span class="stat-label">W-L (Last Season)</span></div>
+            <div class="stat-item"><span class="stat-value">116.2</span><span class="stat-label">Points Per Game</span></div>
+            <div class="stat-item"><span class="stat-value">113.2</span><span class="stat-label">Opp Points PG</span></div>
+            <div class="stat-item"><span class="stat-value">+3.0</span><span class="stat-label">Point Diff</span></div>
+            <div class="stat-item"><span class="stat-value">Footprint Center</span><span class="stat-label">Home Arena</span></div>
+        </div>
+
+        <div class="row" style="margin-bottom: 40px;">
+            <div class="col-md-6">
+                <h3 class="section-title">Figuras Históricas</h3>
+                <div class="list-group">
+                    <div class="list-group-item"><h4>Charles Barkley</h4><p>MVP de 1993 e líder da equipa que chegou às Finais da NBA nesse ano.</p></div>
+                    <div class="list-group-item"><h4>Steve Nash</h4><p>Vencedor de dois prémios MVP consecutivos e motor do ataque "Seven Seconds or Less".</p></div>
+                    <div class="list-group-item"><h4>Walter Davis</h4><p>O maior pontuador da história da franquia, com mais de 15.000 pontos.</p></div> 
+                    <div class="list-group-item"><h4>Kevin Johnson</h4><p>Base lendário e um dos jogadores mais importantes da era de ouro nos anos 90.</p></div> 
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h3 class="section-title">Footprint Center</h3>
+                <div id="sunsMap" class="arena-map"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="section-title">Team Roster (2024-25)</h3>
+                <div class="table-responsive">
+                    <table class="table roster-table">
+                        <thead>
+                            <tr><th>NAME</th><th>POS</th><th>NUM</th><th class="text-right">HT / WT (ft/lbs)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><img src="../images/players/western/booker.png" class="player-headshot"><a href="#" class="player-name">Devin Booker</a></td><td>G</td><td>1</td><td class="text-right"><span class="units">6' 5", 206 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/durant.png" class="player-headshot"><a href="#" class="player-name">Kevin Durant</a></td><td>F</td><td>35</td><td class="text-right"><span class="units">6' 11", 240 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/beal.png" class="player-headshot"><a href="#" class="player-name">Bradley Beal</a></td><td>G</td><td>3</td><td class="text-right"><span class="units">6' 4", 207 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/jones2.png" class="player-headshot"><a href="#" class="player-name">Tyus Jones</a></td><td>G</td><td>21</td><td class="text-right"><span class="units">6' 1", 196 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/nurkic.png" class="player-headshot"><a href="#" class="player-name">Jusuf Nurkic</a></td><td>C</td><td>20</td><td class="text-right"><span class="units">7' 0", 290 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/allen.png" class="player-headshot"><a href="#" class="player-name">Grayson Allen</a></td><td>G</td><td>8</td><td class="text-right"><span class="units">6' 4", 198 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/oneale.png" class="player-headshot"><a href="#" class="player-name">Royce O'Neale</a></td><td>F</td><td>00</td><td class="text-right"><span class="units">6' 6", 226 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/plumlee.png" class="player-headshot"><a href="#" class="player-name">Mason Plumlee</a></td><td>C</td><td>22</td><td class="text-right"><span class="units">7' 0", 254 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/morris.png" class="player-headshot"><a href="#" class="player-name">Monte Morris</a></td><td>G</td><td>23</td><td class="text-right"><span class="units">6' 2", 183 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/oko.png" class="player-headshot"><a href="#" class="player-name">Josh Okogie</a></td><td>G</td><td>2</td><td class="text-right"><span class="units">6' 4", 213 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/bol.png" class="player-headshot"><a href="#" class="player-name">Bol Bol</a></td><td>F/C</td><td>11</td><td class="text-right"><span class="units">7' 3", 220 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/dunn1.png" class="player-headshot"><a href="#" class="player-name">Ryan Dunn</a></td><td>F</td><td>0</td><td class="text-right"><span class="units">6' 8", 216 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/ighodaro.png" class="player-headshot"><a href="#" class="player-name">Oso Ighodaro</a></td><td>F</td><td>4</td><td class="text-right"><span class="units">6' 10", 235 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/lee.png" class="player-headshot"><a href="#" class="player-name">Damion Lee</a></td><td>G</td><td>10</td><td class="text-right"><span class="units">6' 5", 210 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var map = new L.Map("sunsMap", {center: [33.4458, -112.0714], zoom: 15});
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+        var icone = L.icon({ iconUrl: '../images/suns.png', iconSize: [40, 40], iconAnchor: [20, 40] });
+        L.marker([33.4458, -112.0714], {icon: icone}).addTo(map).bindPopup("<b>Footprint Center</b>").openPopup();
+    </script>
+
+    <script src="../js/convert.js"></script>
+
+</body>
+</html>

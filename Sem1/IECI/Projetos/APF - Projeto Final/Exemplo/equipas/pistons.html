@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Detroit Pistons - Perfil Completo</title>
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css"> 
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.0.2/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.0.2/dist/leaflet.js"></script>
+
+    <style>
+        .navbar-espn { background-color: #ff0000; border: none; min-height: 50px; }
+        .navbar-espn .navbar-brand { color: white !important; font-weight: bold; font-style: italic; text-transform: uppercase; }
+        .navbar-espn .nav > li > a { color: white !important; font-weight: bold; text-transform: uppercase; font-size: 13px; }
+        body { padding-top: 80px; background-color: #ffffff; color: #333; }
+        
+        .team-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .team-info-left { display: flex; align-items: center; }
+        .team-logo-main { width: 70px; margin-right: 20px; }
+        .championships-badge { text-align: right; }
+        .championships-count { font-size: 32px; font-weight: bold; color: #1d42ba; line-height: 1; } /* Azul Pistons */
+        .championships-label { font-size: 11px; text-transform: uppercase; color: #999; font-weight: bold; }
+
+        .stats-bar { background-color: #f8f9fa; border-radius: 4px; padding: 15px; margin-bottom: 30px; display: flex; justify-content: space-around; border: 1px solid #eee; }
+        .stat-item { text-align: center; }
+        .stat-value { font-size: 20px; font-weight: bold; display: block; }
+        .stat-label { font-size: 11px; color: #777; text-transform: uppercase; }
+
+        .roster-table thead th { font-size: 11px; text-transform: uppercase; color: #555; border-bottom: 2px solid #ddd !important; }
+        .roster-table tbody td { vertical-align: middle !important; font-size: 13px; border-top: 1px solid #eee !important; }
+        .player-headshot { width: 40px; height: 40px; border-radius: 50%; margin-right: 10px; background-color: #f0f0f0; object-fit: cover; }
+        .player-name { font-weight: bold; color: #1d42ba; text-decoration: none; }
+        
+        .section-title { font-weight: bold; text-transform: uppercase; font-size: 16px; margin-bottom: 15px; border-bottom: 2px solid #ff0000; display: inline-block; padding-bottom: 3px; }
+        .arena-map { height: 350px; width: 100%; border: 1px solid #ddd; border-radius: 4px; }
+
+        /* Estilos do Conversor */
+        .btn-convert { margin-left: 8px; border-radius: 50%; color: #1d42ba; border: 1px solid #ddd; padding: 2px 6px; transition: 0.3s; }
+        .btn-convert:hover { background-color: #1d42ba; color: white; border-color: #1d42ba; }
+        .unit-converted { color: #1d42ba; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-fixed-top navbar-espn">
+        <div class="container">
+            <div class="navbar-header"><a class="navbar-brand" href="../index.html">VOSSA LEAGUE</a></div>
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="../standings.html">Standings</a></li>
+                    <li><a href="../leaders.html">League Leaders</a></li>
+                    <li class="active"><a href="../equipas.html">Equipas</a></li>
+                    <li><a href="../about.html">About</a></li> 
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="team-header-flex">
+            <div class="team-info-left">
+                <img src="../images/pistons.png" alt="Pistons" class="team-logo-main">
+                <h1 style="font-weight: bold; margin: 0;">Detroit Pistons</h1>
+            </div>
+            <div class="championships-badge">
+                <span class="championships-count">3</span><br>
+                <span class="championships-label">NBA Championships (1989, 1990, 2004)</span>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item"><span class="stat-value">44-38</span><span class="stat-label">W-L (6th East)</span></div>
+            <div class="stat-item"><span class="stat-value">115.5</span><span class="stat-label">Points Per Game</span></div>
+            <div class="stat-item"><span class="stat-value">113.6</span><span class="stat-label">Opp Points PG</span></div>
+            <div class="stat-item"><span class="stat-value">+1.9</span><span class="stat-label">Point Diff</span></div>
+            <div class="stat-item"><span class="stat-value">22-19</span><span class="stat-label">Home Record</span></div>
+        </div>
+
+        <div class="row" style="margin-bottom: 40px;">
+            <div class="col-md-6">
+                <h3 class="section-title">Figuras Históricas</h3>
+                <div class="list-group">
+                    <div class="list-group-item"><h4>Isiah Thomas</h4><p>Líder dos "Bad Boys" e bicampeão da NBA, considerado o maior Piston de sempre.</p></div>
+                    <div class="list-group-item"><h4>Joe Dumars</h4><p>Elegante e letal, MVP das Finais de 1989 e peça-chave no sucesso defensivo.</p></div>
+                    <div class="list-group-item"><h4>Ben Wallace</h4><p>O âncora defensivo do título de 2004, 4 vezes Defensor do Ano na NBA.</p></div> 
+                    <div class="list-group-item"><h4>Chauncey Billups</h4><p>"Mr. Big Shot", o base que comandou a equipa rumo ao campeonato de 2004.</p></div> 
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h3 class="section-title">Little Caesars Arena</h3>
+                <div id="pistonsMap" class="arena-map"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="section-title">Team Roster (2024-25)</h3>
+                <div class="table-responsive">
+                    <table class="table roster-table">
+                        <thead>
+                            <tr><th>NAME</th><th>POS</th><th>NUM</th><th class="text-right">HT / WT (ft/lbs)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><img src="../images/players/cunningham.png" class="player-headshot"><a href="#" class="player-name">Cade Cunningham</a></td><td>G</td><td>2</td><td class="text-right"><span class="units">6' 6", 220 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/ivey.png" class="player-headshot"><a href="#" class="player-name">Jaden Ivey</a></td><td>G</td><td>23</td><td class="text-right"><span class="units">6' 4", 195 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/harris.png" class="player-headshot"><a href="#" class="player-name">Tobias Harris</a></td><td>F</td><td>12</td><td class="text-right"><span class="units">6' 8", 226 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/duren.png" class="player-headshot"><a href="#" class="player-name">Jalen Duren</a></td><td>C</td><td>0</td><td class="text-right"><span class="units">6' 10", 250 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/ausar.png" class="player-headshot"><a href="#" class="player-name">Ausar Thompson</a></td><td>F/G</td><td>9</td><td class="text-right"><span class="units">6' 6", 205 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/stewart.png" class="player-headshot"><a href="#" class="player-name">Isaiah Stewart</a></td><td>F/C</td><td>28</td><td class="text-right"><span class="units">6' 8", 250 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/beasley.png" class="player-headshot"><a href="#" class="player-name">Malik Beasley</a></td><td>G</td><td>5</td><td class="text-right"><span class="units">6' 4", 187 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/tim.png" class="player-headshot"><a href="#" class="player-name">Tim Hardaway Jr.</a></td><td>G/F</td><td>10</td><td class="text-right"><span class="units">6' 5", 205 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/ron.png" class="player-headshot"><a href="#" class="player-name">Ron Holland II</a></td><td>F</td><td>00</td><td class="text-right"><span class="units">6' 8", 206 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/fontecchio.png" class="player-headshot"><a href="#" class="player-name">Simone Fontecchio</a></td><td>F</td><td>19</td><td class="text-right"><span class="units">6' 7", 209 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/moore.png" class="player-headshot"><a href="#" class="player-name">Wendell Moore Jr.</a></td><td>G</td><td>24</td><td class="text-right"><span class="units">6' 5", 213 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var map = new L.Map("pistonsMap", {center: [42.3411, -83.0553], zoom: 15});
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+        var icone = L.icon({ iconUrl: '../images/pistons.png', iconSize: [40, 40], iconAnchor: [20, 40] });
+        L.marker([42.3411, -83.0553], {icon: icone}).addTo(map).bindPopup("<b>Little Caesars Arena</b>").openPopup();
+    </script>
+
+    <script src="../js/convert.js"></script>
+
+</body>
+</html>

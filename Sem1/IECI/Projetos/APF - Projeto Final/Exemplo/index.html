@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>VOSSA LEAGUE - Início</title>
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css"> 
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+
+    <style>
+        /* Estilos Globais e Navbar */
+        .navbar-espn {
+            background-color: #ff0000;
+            border: none;
+            min-height: 50px;
+        }
+        .navbar-espn .navbar-brand {
+            color: white !important;
+            font-weight: bold;
+            font-style: italic;
+            text-transform: uppercase;
+        }
+        .navbar-espn .nav > li > a {
+            color: white !important;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 13px;
+        }
+        .navbar-espn .nav > li > a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        body { padding-top: 80px; background-color: #f4f4f4; }
+        
+        /* Notícias */
+        .main-content {
+            background: white;
+            padding: 25px;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .news-item {
+            padding: 20px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .news-item:last-child { border-bottom: none; }
+        .news-item h3 {
+            margin-top: 0;
+            font-weight: bold;
+            color: #333;
+            transition: 0.3s;
+        }
+        .news-item h3:hover { color: #ff0000; cursor: pointer; }
+        .news-tag {
+            color: #ff0000;
+            text-transform: uppercase;
+            font-weight: bold;
+            font-size: 11px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .news-img {
+            width: 100%;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        /* Sidebar Widgets */
+        .sidebar-box {
+            background: white;
+            padding: 15px;
+            border-radius: 4px;
+            border-top: 3px solid #ff0000;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .sidebar-box h4 {
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+        .author-mini {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+        .author-mini img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            margin-right: 12px;
+            border: 2px solid #ff0000;
+            object-fit: cover;
+        }
+        .author-mini span { font-size: 14px; font-weight: bold; color: #333; }
+        .author-mini small { color: #ff0000; font-weight: bold; }
+
+        .footer-info { background: white; padding: 20px; border-top: 3px solid #ff0000; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-fixed-top navbar-espn">
+        <div class="container">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#main-nav">
+                    <span class="icon-bar" style="background-color: white;"></span>
+                    <span class="icon-bar" style="background-color: white;"></span>
+                    <span class="icon-bar" style="background-color: white;"></span>
+                </button>
+                <a class="navbar-brand" href="index.html">VOSSA LEAGUE</a>
+            </div>
+            <div class="collapse navbar-collapse" id="main-nav">
+                <ul class="nav navbar-nav">
+                    <li class="active"><a href="index.html">Início</a></li>
+                    <li><a href="standings.html">Standings</a></li>
+                    <li><a href="leaders.html">League Leaders</a></li>
+                    <li><a href="equipas.html">Equipas</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row">
+            
+            <div class="col-md-8">
+                <div class="main-content">
+                    <h2 style="margin-top:0; font-weight: bold; border-left: 5px solid #ff0000; padding-left: 10px;">TOP STORIES</h2>
+                    <hr>
+
+                    <div class="news-item">
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <img src="images/luka_trade.jpg" class="news-img" alt="Luka Doncic">
+                            </div>
+                            <div class="col-sm-8">
+                                <span class="news-tag">NBA Trade Alert</span>
+                                <h3>Bomba na NBA: Luka Doncic envolvido em troca histórica</h3>
+                                <p>Rumores confirmam que o astro esloveno pode estar a caminho de uma nova conferência. A troca envolve múltiplas escolhas de primeira ronda e promete agitar o equilíbrio de poder na liga.</p>
+                                <small class="text-muted"></small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <img src="images/neemias_rec.jpg" class="news-img" alt="Neemias Queta">
+                            </div>
+                            <div class="col-sm-8">
+                                <span class="news-tag">Basquetebol Nacional</span>
+                                <h3>Histórico: Neemias Queta faz história na NBA</h3>
+                                <p>O poste português, Neemias, tornou-se no único jogador da NBA a fazer 10 ressaltos ofensivos e defensivos em menos de 25 minutos.</p>
+                                <small class="text-muted"></small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="news-item">
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <img src="images/thunder_chip.jpg" class="news-img" alt="Thunder Champions">
+                            </div>
+                            <div class="col-sm-8">
+                                <span class="news-tag">Finals 2025</span>
+                                <h3>Domínio Absoluto: OKC Thunder sagra-se campeão</h3>
+                                <p>Com uma exibição coletiva impecável, os Thunder fecharam a série e levantaram o troféu. A equipa mais jovem da liga prova que o futuro chegou mais cedo do que o esperado.</p>
+                                <small class="text-muted"></small>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                
+                <div class="sidebar-box">
+                    <h4>Os Autores</h4>
+                    <div class="author-mini">
+                        <img src="images/133031.png" alt="Marco Oliveira">
+                        <div>
+                            <span>Marco Oliveira</span><br>
+                            <small>nMec: 133031</small>
+                        </div>
+                    </div>
+                    <div class="author-mini">
+                        <img src="images/131349.png" alt="Daniel Fernandes">
+                        <div>
+                            <span>Daniel Fernandes</span><br>
+                            <small>nMec: 131349</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-box">
+                    <h4>Informação Institucional</h4>
+                    <ul class="list-unstyled" style="font-size: 13px; line-height: 2.2;">
+                        <li><span class="glyphicon glyphicon-tag" style="color:#ff0000"></span> <strong>Disciplina:</strong> IECI</li>
+                        <li><span class="glyphicon glyphicon-education" style="color:#ff0000"></span> <strong>Dep:</strong> DETI - Univ. Aveiro</li>
+                        <li><span class="glyphicon glyphicon-user" style="color:#ff0000"></span> <strong>Grupo:</strong> G12</li>
+                    </ul>
+                </div>
+
+                <a href="about.html" class="btn btn-danger btn-block" style="font-weight: bold; text-transform: uppercase;">Detalhes do Projeto</a>
+
+            </div> 
+
+        </div>
+    </div>
+
+    <footer class="footer-info text-center">
+        <div class="container">
+            <p>&copy; 2025 - VOSSA LEAGUE - Projeto Final IECI - DETI UA</p>
+        </div>
+    </footer>
+
+</body>
+</html>

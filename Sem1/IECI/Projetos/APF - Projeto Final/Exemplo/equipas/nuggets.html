@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Denver Nuggets - Perfil Completo</title>
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css"> 
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.0.2/dist/leaflet.css">
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.0.2/dist/leaflet.js"></script>
+
+    <style>
+        .navbar-espn { background-color: #ff0000; border: none; min-height: 50px; }
+        .navbar-espn .navbar-brand { color: white !important; font-weight: bold; font-style: italic; text-transform: uppercase; }
+        .navbar-espn .nav > li > a { color: white !important; font-weight: bold; text-transform: uppercase; font-size: 13px; }
+        body { padding-top: 80px; background-color: #ffffff; color: #333; }
+        
+        .team-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .team-info-left { display: flex; align-items: center; }
+        .team-logo-main { width: 70px; margin-right: 20px; }
+        .championships-badge { text-align: right; }
+        .championships-count { font-size: 32px; font-weight: bold; color: #0E2240; line-height: 1; } /* Azul Nuggets */
+        .championships-label { font-size: 11px; text-transform: uppercase; color: #999; font-weight: bold; }
+
+        .stats-bar { background-color: #f8f9fa; border-radius: 4px; padding: 15px; margin-bottom: 30px; display: flex; justify-content: space-around; border: 1px solid #eee; }
+        .stat-item { text-align: center; }
+        .stat-value { font-size: 20px; font-weight: bold; display: block; }
+        .stat-label { font-size: 11px; color: #777; text-transform: uppercase; }
+
+        .roster-table thead th { font-size: 11px; text-transform: uppercase; color: #555; border-bottom: 2px solid #ddd !important; }
+        .roster-table tbody td { vertical-align: middle !important; font-size: 13px; border-top: 1px solid #eee !important; }
+        .player-headshot { width: 40px; height: 40px; border-radius: 50%; margin-right: 10px; background-color: #f0f0f0; object-fit: cover; }
+        .player-name { font-weight: bold; color: #0E2240; text-decoration: none; }
+        
+        .section-title { font-weight: bold; text-transform: uppercase; font-size: 16px; margin-bottom: 15px; border-bottom: 2px solid #FEC524; display: inline-block; padding-bottom: 3px; }
+        .arena-map { height: 350px; width: 100%; border: 1px solid #ddd; border-radius: 4px; }
+
+        /* Estilos do Conversor */
+        .btn-convert { margin-left: 8px; border-radius: 50%; color: #0E2240; border: 1px solid #ddd; padding: 2px 6px; transition: 0.3s; }
+        .btn-convert:hover { background-color: #0E2240; color: white; border-color: #0E2240; }
+        .unit-converted { color: #0E2240; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-fixed-top navbar-espn">
+        <div class="container">
+            <div class="navbar-header"><a class="navbar-brand" href="../index.html">VOSSA LEAGUE</a></div>
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="../standings.html">Standings</a></li>
+                    <li><a href="../leaders.html">League Leaders</a></li>
+                    <li class="active"><a href="../equipas.html">Equipas</a></li>
+                    <li><a href="../about.html">About</a></li> 
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="team-header-flex">
+            <div class="team-info-left">
+                <img src="../images/nuggets.png" alt="Nuggets" class="team-logo-main">
+                <h1 style="font-weight: bold; margin: 0;">Denver Nuggets</h1>
+            </div>
+            <div class="championships-badge">
+                <span class="championships-count">1</span><br>
+                <span class="championships-label">NBA Championship (2023)</span>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item"><span class="stat-value">57-25</span><span class="stat-label">W-L (Last Season)</span></div>
+            <div class="stat-item"><span class="stat-value">114.9</span><span class="stat-label">Points Per Game</span></div>
+            <div class="stat-item"><span class="stat-value">109.6</span><span class="stat-label">Opp Points PG</span></div>
+            <div class="stat-item"><span class="stat-value">+5.3</span><span class="stat-label">Point Diff</span></div>
+            <div class="stat-item"><span class="stat-value">33-8</span><span class="stat-label">Home Record</span></div>
+        </div>
+
+        <div class="row" style="margin-bottom: 40px;">
+            <div class="col-md-6">
+                <h3 class="section-title">Figuras Históricas</h3>
+                <div class="list-group">
+                    <div class="list-group-item"><h4>Nikola Jokić</h4><p>O "Joker", 3 vezes MVP da NBA e herói do título inédito de 2023.</p></div>
+                    <div class="list-group-item"><h4>Alex English</h4><p>O maior marcador da história da franquia e lenda absoluta dos anos 80.</p></div>
+                    <div class="list-group-item"><h4>Dan Issel</h4><p>O "Horse", uma máquina de pontos e ressaltos com o número 44 retirado.</p></div> 
+                    <div class="list-group-item"><h4>Jamal Murray</h4><p>O "Blue Arrow", peça fundamental e co-estrela na conquista do anel de 2023.</p></div> 
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h3 class="section-title">Ball Arena</h3>
+                <div id="nuggetsMap" class="arena-map"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="section-title">Team Roster (2024-25)</h3>
+                <div class="table-responsive">
+                    <table class="table roster-table">
+                        <thead>
+                            <tr><th>NAME</th><th>POS</th><th>NUM</th><th class="text-right">HT / WT (ft/lbs)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><img src="../images/players/western/jokic.png" class="player-headshot"><a href="#" class="player-name">Nikola Jokic</a></td><td>C</td><td>15</td><td class="text-right"><span class="units">6' 11", 284 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/murray.png" class="player-headshot"><a href="#" class="player-name">Jamal Murray</a></td><td>G</td><td>27</td><td class="text-right"><span class="units">6' 4", 215 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/porter.png" class="player-headshot"><a href="#" class="player-name">Michael Porter Jr.</a></td><td>F</td><td>1</td><td class="text-right"><span class="units">6' 10", 218 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/gordon.png" class="player-headshot"><a href="#" class="player-name">Aaron Gordon</a></td><td>F</td><td>50</td><td class="text-right"><span class="units">6' 8", 235 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/braun.png" class="player-headshot"><a href="#" class="player-name">Christian Braun</a></td><td>G</td><td>0</td><td class="text-right"><span class="units">6' 6", 220 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/westbrook.png" class="player-headshot"><a href="#" class="player-name">Russell Westbrook</a></td><td>G</td><td>4</td><td class="text-right"><span class="units">6' 4", 200 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/watson1.png" class="player-headshot"><a href="#" class="player-name">Peyton Watson</a></td><td>F</td><td>8</td><td class="text-right"><span class="units">6' 7", 200 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/saric.png" class="player-headshot"><a href="#" class="player-name">Dario Saric</a></td><td>F/C</td><td>9</td><td class="text-right"><span class="units">6' 10", 225 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/strawther.png" class="player-headshot"><a href="#" class="player-name">Julian Strawther</a></td><td>G/F</td><td>3</td><td class="text-right"><span class="units">6' 6", 205 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/jordan.png" class="player-headshot"><a href="#" class="player-name">DeAndre Jordan</a></td><td>C</td><td>6</td><td class="text-right"><span class="units">6' 11", 265 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/naji.png" class="player-headshot"><a href="#" class="player-name">Zeke Nnaji</a></td><td>F/C</td><td>22</td><td class="text-right"><span class="units">6' 9", 240 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/holmes.png" class="player-headshot"><a href="#" class="player-name">DaRon Holmes II</a></td><td>F/C</td><td>14</td><td class="text-right"><span class="units">6' 9", 225 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/cancar.png" class="player-headshot"><a href="#" class="player-name">Vlatko Cancar</a></td><td>F</td><td>31</td><td class="text-right"><span class="units">6' 8", 236 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/tyson.png" class="player-headshot"><a href="#" class="player-name">Hunter Tyson</a></td><td>F</td><td>5</td><td class="text-right"><span class="units">6' 8", 215 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var map = new L.Map("nuggetsMap", {center: [39.7487, -105.0076], zoom: 15});
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+        var icone = L.icon({ iconUrl: '../images/nuggets.png', iconSize: [40, 40], iconAnchor: [20, 40] });
+        L.marker([39.7487, -105.0076], {icon: icone}).addTo(map).bindPopup("<b>Ball Arena</b>").openPopup();
+    </script>
+
+    <script src="../js/convert.js"></script>
+
+</body>
+</html>

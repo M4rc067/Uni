@@ -1,0 +1,547 @@
+\documentclass{report}
+\usepackage[T1]{fontenc} % Fontes T1
+\usepackage[utf8]{inputenc} % Input UTF8
+\usepackage[backend=biber, style=ieee]{biblatex} % para usar bibliografia
+\usepackage{csquotes}
+\usepackage[portuguese]{babel} %Usar língua portuguesa
+\usepackage{blindtext} % Gerar texto automaticamente
+\usepackage[printonlyused]{acronym}
+\usepackage{hyperref} % para autoref
+\usepackage{graphicx}
+\usepackage{indentfirst}
+\usepackage{multicol} % criar colunas
+\usepackage{tcolorbox}
+\usepackage{wrapfig}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage[table]{xcolor}
+\bibliography{bibliografia} % para indicar que o ficheiro de bibliografia é o bibliografia.bib
+
+
+\begin{document}
+%%
+% Definições
+%
+\def\titulo{O Jogo de Basquetebol}
+\def\data{25 de novembro de 2025}
+\def\autores{Daniel Fernandes, Marco Oliveira}
+\def\autorescontactos{(131349) ddsff@ua.pt, (133031) mantonio@ua.pt}
+\def\versao{VERSAO}
+\def\departamento{Dept. de Eletrónica, Telecomunicações e Informática}
+\def\empresa{Universidade de Aveiro}
+\def\logotipo{imagens/ua.pdf}
+\def\repo{ieci2025-ap-g12}
+%
+%%%%%% CAPA %%%%%%
+%
+\begin{titlepage}
+
+\begin{center}
+%
+\vspace*{50mm}
+%
+{\Huge \titulo}\\ 
+%
+\vspace{10mm}
+%
+{\Large \empresa}\\
+%
+\vspace{10mm}
+%
+{\LARGE \autores}\\ 
+%
+\vspace{30mm}
+%
+\begin{figure}[h]
+\center
+\includegraphics{\logotipo}
+\end{figure}
+%
+\vspace{30mm}
+\end{center}
+%
+\begin{flushright}
+\versao
+\end{flushright}
+\end{titlepage}
+
+%%  Página de Título %%
+\title{%
+{\Huge\textbf{\titulo}}\\
+{\Large \departamento\\ \empresa}
+}
+%
+\author{%
+    \autores \\
+    \autorescontactos
+}
+%
+\date{\today}
+%
+\maketitle
+
+\pagenumbering{roman}
+
+%%%%%% RESUMO %%%%%%
+\begin{abstract}
+Neste trabalho, o objetivo é oferecer ao leitor uma visão diferente ao jogo de basquete e dar a conhecer a sua cultura mais a fundo para aqueles que não a seguem. Vamos abordar de forma abrangente o jogo de basquete, tal como, jogadores importantes, o estatuto mundial e nacional, os melhores e maiores jogadores, como tudo isto começou, entre outros. Vamos fazer muitas referências deste desporto na América, nomeadamente, a \ac{NBA} por ser a forma mais avançada e popular do basquete. 
+\\
+O trabalho começa com a história do basquete, a sua evolução e a biografia do seu "pai". A seguir, no segundo capítulo, falamos de jogadores que tiveram um impacto e mudaram este desporto de maneiras únicas, o que se segue de um capítulo também sobre jogadores, mas neste caso são os maiores jogadores de todos os tempos, onde comparamos e fazemos referência de alguns nomes conhecidos e importantes como Kobe Bryant, Michael Jordan e Lebron James. A seguir temos um jornal sobre o basquete em Portugal com variadas informações uteis sobre, entre outros, a seleção masculina e feminina. Por falar na seleção feminina, também falamos sobre as mulheres no basquete no último capítulo. Esperemos que goste do nosso trabalho.
+\end{abstract}
+
+%%%%%% Agradecimentos %%%%%%
+% Segundo glisc deveria aparecer após conclusão...
+\renewcommand{\abstractname}{Agradecimentos}
+\begin{abstract}
+Gostaríamos de expressar o nosso agradecimento ao Departamento de Eletrónica, Telecomunicações e Informática pelas condições disponibilizadas para a realização deste trabalho. Agradecer também ao nosso professor António Manuel Adrego por nos dar liberdade de escolha do tema e também pelos concelhos transmitidas ao longo das aulas. Finalmente, agradecimentos aos nossos colegas do curso por nos darem dicas sobre o trabalho.
+\end{abstract}
+
+\renewcommand{\contentsname}{Índice}
+\tableofcontents
+% \listoftables     % descomentar se necessário
+% \listoffigures    % descomentar se necessário
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\pagenumbering{arabic}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter{Introdução}
+\label{chap.introduçao}
+O presente relatório tem como objetivo analisar a dimensão cultural e evolutiva do basquetebol, oferecendo uma visão integrada da modalidade. O trabalho inicia-se abordando a História do Basquetebol, desde a criação das regras originais por James Naismith até à sua afirmação como desporto global.\\
+No segundo capítulo, examinamos os Jogadores com mais impacto, destacando figuras como Michael Jordan e Stephen Curry, que transformaram taticamente e comercialmente a NBA. Esta análise serve de base para o terceiro capítulo, onde exploramos o debate sobre "O maior jogador de todos os tempos", recorrendo a estatísticas básicas e avançadas para fundamentar comparações históricas.\\
+A investigação foca-se também na realidade nacional, apresentando no quarto capítulo um registo histórico do Basquetebol em Portugal. O quinto capítulo é dedicado às Mulheres no Desporto, sublinhando o crescimento, as protagonistas e o futuro do basquetebol feminino. Por fim, são apresentadas as conclusões gerais sobre a influência desta modalidade na sociedade contemporânea.
+
+
+\chapter{História do Basquetebol}
+\label{chap.historia do basquete}
+
+\section{Biografia do Criador do Basquetebol}
+\noindent
+\begin{minipage}[t]{0.60\textwidth}
+James Naismith, nasceu em 6 de novembro de 1861, na cidade de Almonte no Canadá.
+
+Em 1888, recebeu o diploma de bacharel em Educação Física na Universidade de McGill University.
+
+Em 1891, foi  professor de Educação Física na \ac{YMCA} International Training School,em Springfield, Massachusetts nos \ac{EUA}, onde criou o basquetebol.
+
+Foi diretor da faculdade de Educação Física na Universidade do Kansas, no Kansas em 1898.
+
+Faleceu em 28 de novembro de 1939, aos 78 anos.
+
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.35\textwidth}
+\vspace{0pt}
+\includegraphics[width=\textwidth]{imagens/1.jpg}
+\end{minipage}
+
+\vspace{5mm}
+
+\section{Origem do Basquetebol}
+
+O basquetebol foi inventado em dezembro de 1891 pelo canadense James Naismith, instrutor da \ac{YMCA} Training School em Massachusetts.
+James Naismith procurou um jogo interno adequado para manter os seus alunos em forma e aquecidos durante os invernos frios.
+Naismith pensou num desporto com bola, que tivesse um alvo fixo, mas que fosse menos agressivo do que o futebol americano, para evitar atritos entre os estudantes. Imaginou um alvo que não ficasse no chão, para diferenciar-se do hóquei e o futebol. 
+Foi então que Naismith inventou o basquetebol. Sua invenção foi aperfeiçoada em 15 de janeiro de 1892, quando publicou 13 regras para jogar basquetebol. No início pendurou um cesto de pêssegos a uma altura , a 3,05 metros, altura que se mantém até hoje.
+
+\clearpage
+\section{Evolução do Basquetebol}
+Nesta tabela estão apresentadas as datas e acontecimentos mais relevantes na evolução do basquetebol, desde a sua criação até aos dias atuais.
+\begin{center}
+\begin{tabular}{|c|p{12cm}|} 
+\hline
+\textbf{Ano} & \textbf{Evento} \\ 
+\hline
+1891 & James Naismith cria o basquetebol em Springfield, Massachusetts, nos \ac{EUA}. \\
+\hline
+1892 & Primeira partida oficial de basquetebol, disputada com nove jogadores de cada lado. \\
+\hline
+1893 & Primeira partida de basquetebol feminino no Smith College, \ac{EUA}. \\
+\hline
+1898 & É instituída a regra que proibia o "duplo drible" (driblar, agarrar a bola e voltar a driblar). \\
+\hline
+1906 & A tabela é introduzida oficialmente para impedir interferências nas cestas. \\
+\hline
+1913 & O basquetebol é introduzido em Portugal pelo professor suíço Rodolfo Horney. \\
+\hline
+1932 & É fundada a \ac{FIBA}, da qual Portugal é país fundador. \\
+\hline
+1936 & O basquetebol torna-se um desporto olímpico oficial nos Jogos de Berlim. \\
+\hline
+1954 & É introduzida a regra dos 24 segundos para o tempo de ataque. \\
+\hline
+1976 & O basquetebol feminino torna-se um desporto olímpico oficial nos Jogos de Montreal. \\
+\hline
+2018 & A \ac{FIBA} ajusta a regra, criando um limite de 14 segundos para o ataque após um ressalto ofensivo. \\
+\hline
+2020 & O basquetebol 3x3 é incluído nos Jogos Olímpicos de Tóquio. \\
+\hline
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+
+Nascido por necessidade, em 1891, quando um cesto de pêssegos serviu de baliza no inverno, o basquetebol rapidamente se tornou um fenómeno. Regras importantes moldaram-no num desporto dinâmico e emocionante. O drible deu fluidez, e a introdução do limite de tempo para atacar, exigindo estratégias rápidas. A modalidade conquistou o mundo, culminando na sua inclusão nos Jogos Olímpicos, o que impulsionou o seu estatuto para um patamar lendário. Entidades reguladoras garantiram a uniformidade e o alto nível competitivo em todo o planeta. A sua história recente demonstra que o jogo está em constante adaptação, com a ascensão do Basquetebol 3x3 a provar a sua eterna relevância.
+O basquetebol é hoje uma união perfeita entre habilidade atlética e pensamento tático, um espetáculo de ritmo e emoção que transcende culturas e gerações.
+
+
+%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{Jogadores com mais impacto}
+\label{chap.jogadores com mais impacto}
+Como vimos no tópico anterior, houve bastantes mudanças ao longo da história do jogo que tanto amamos. Nesta secção, vamos falar dos jogadores que mais influenciaram o jogo de basquetebol, mais especificamente, jogadores da \ac{NBA}, isto por ser a melhor liga de basquete do mundo e de longe a mais famosa.
+
+
+\section{Micheal Jordan} 
+\begin{figure}[h]
+\center
+\includegraphics[height=80pt]{imagens/mj.pdf}
+\caption{Micheal Jordan na época que jogava}
+\label{fig}
+\end{figure}
+Vamos começar com, para muitos, o maior jogador de basquetbol de todos os tempos e a figura que transformou o desporto, tal como a \ac{NBA}, num fenómeno global. 
+
+\subsection{Globalização da \ac{NBA}}
+Chega \ac{MJ} em 1984 à \ac{NBA}, não tinha as maiores espectativas antes de entrar para a liga mas conseguiu provar a todos que ele é que era a estela. Com jogadas incriveis todos os jogos e vitórias atras de vitórias, ele começou a ganhar não só jogos mas sim Campeonatos e prémios. As suas jogadas passaram de momentos épicos para momentos icónicos e a \ac{NBA} ganhou muita mais atração por causa dele.
+
+\subsection{Dominância}
+Liderou os Chicago Bulls a seis títulos da \ac{NBA} (com duas sequências de tricampeonatos: 1991-1993 e 1996-1998) com um desempenho perfeito nas finais (6-0 e 6 vezes \ac{MVP} das Finais), ganhou o prémio de \ac{MVP} 5 vezes e participou no All Star Game 15 vezes. Para além disto tudo, pessoas começaram a lhe chamar de “Black Jesus” e “Air Jordan”, respetivamente, pelo medo que ele opunha nos seus adeversários e porque ele era super atlético. 
+
+\subsection{Ícone Cultural e Comercial}
+Um dos nomes referidos anteriormente, ajudou-o, em parceria com a Nike, a criar a sua própria marca com o mesmo nome “Air Jordan” que revolucionou o marketing desportivo. Os ténis transcendem o basquete e tornaram-se um símbolo da cultura urbana, fazendo Jordan um bilionário e um dos atletas mais influentes. 
+\newpage
+
+
+
+
+\section{Steph Curry}
+\begin{figure}[h]
+\center
+\includegraphics[height=100pt]{imagens/steph.pdf}
+\caption{Stephen Curry nos warriors}
+\label{fig}
+\end{figure}
+Stephen Curry teve uma influência mais direta na estrutura do próprio jogo, a Revolução dos triplos, que muda fundamentalmente a tática do basquete da \ac{NBA}, e muito possivelmente, o basquetebol à volta do mundo. 
+
+\subsection{Revolução dos triplos}
+Antes dele, o lançamento de longa distância era uma arma situacional mas Curry, com um alcance ilimitado, transformou-o na peça central do ataque. Ele provou que lançar de três vale mais do que lançar de dois, forçando as equipas a priorizar o spacing e a eficácia ofensiva a partir do perímetro. A sua habilidade de ameaçar o cesto logo após cruzar a linha do meio-campo força as defesas a esticarem-se, abrindo espaço no meio, o que generalizou o "Pace and Space" como o estilo principal das suas equipas. Este estilo trouxe os primeiros titulos de campeonatos da carreira dele.
+
+\subsection{À volta do mundo}
+A certo ponto, a \ac{NBA} começou a reconhecer a potência e utilidade dos triplos o que levou a liga toda a mudar-se fluentemente para um estilo mais apreçado, trazendo mais pontos a todos os jogos.
+Também é importante notar que muitos jogadores, de crianças a adultos profissionais, lançam muitos mais triplos hoje do que em qualquer outra época de qualquer basquete no mundo. 
+
+
+%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{O maior jogador de todos os tempos?}
+\label{chap.o maior jogador de todos os tempos?}
+Este é provavelmente o capítulo mais entusiasmante para todos os fãs de desporto. Neste capítulo vamos fazer uma pequena procura e estudo para encontrar o verdadeiro "maior de todos os tempos" (\ac{GOAT}).
+O título de maior jogador de todos os tempos é, em tudo o que é competição, muito subjetivo e no basquete é a mesma coisa. Há dois nomes que saltam à mente da comunidade: Lebron James e, mensionado no capítulo anterior, Micheal Jordan.
+As suas conquistas e estatísticas são notavelmente melhores do que qualquer outro jogador, mas não é apenas isso que conta, também há bastante contexto no debate.
+\clearpage
+
+
+\section{O verdadeiro "maior de todos os tempos"??}
+Os maiores titãs do desporto, Michael Jordan e Lebron James, "Black Jesus" vs "The King".
+
+\begin{figure}[h]
+\center
+\includegraphics[height=120pt]{imagens/Lebron.jpg}
+\caption{Lebron James}
+\label{fig}
+\end{figure}
+
+Falando sobre \ac{LBJ} pois ainda não foi referido neste documento, Lebron é a figura principal da \ac{NBA} hoje em dia e para muitos o \ac{GOAT}. As suas proezas refletem-se maioritariamente por ser o melhor jogador a fazer tudo o que se pode fazer no basquete, ou por outras palavras, o jogador que consegue fazer 90\% de tudo o que o melhor jogador nessa habilidade consegue. Para além disso, James também bateu o recorde de pontos de Kareem e ele está a jogar (no dia em que este documento foi feito) com o seu filho na liga! O seu recorde de pontos, tal como as suas assistências e ressaltos (as suas assistências e ressaltos não são recordes da \ac{NBA}), continuam a aumentar e aumentar sendo que ele, ao dia que este documento foi feito, está a jogar no seu 23º ano, o que é apenas absurdo e, o que faz alguns dizerem que ele é o \ac{GOAT}, mas a maioria ainda diz que Michael é o verdadeiro maior de todos os tempos. Para comparar estes dois, vamos precisar de bastante estudo e comparações, então vamos começar.
+
+
+\section{Estatísticas básicas}
+Aqui estão as estatísticas básicas de ambos os jogadores, mais as estatísticas dos jogadores mencionados anteriormente para termos em comparação. Aqui temos os \ac{PPG}, \ac{APG}, \ac{RPG}, \ac{SPG}, \ac{BPG}, \ac{FG}, \ac{3P}, \ac{FT}, \ac{FMVP}, \ac{MVP}s e All-Star game selections (Algumas estatísticas aparecem como \ac{N/A} pois o jogo não era muito famoso na altura ou não registavam estas especificas estatisticas na altura) Também atirei alguns nomes para fazer uma comparação aos outros grandes.
+
+\begin{table}[h]
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \setlength{\tabcolsep}{5pt}
+    \begin{tabular}{|l|c|c|c|c|c|c|c|c|}
+        \hline
+        \textbf{Jogador} & \textbf{\ac{PPG}} & \textbf{\ac{APG}} & \textbf{\ac{RPG}} & \textbf{\ac{SPG}} & \textbf{\ac{BPG}} & \textbf{\ac{FG}} & \textbf{\ac{3P}} & \textbf{\ac{FT}}\\
+        \hline
+        Michael Jordan & \cellcolor{green!25}30.1 & \cellcolor{yellow!25}5.3 & 6.2 & \cellcolor{green!25}2.3 & \cellcolor{yellow!25}0.8 & 49.7\% & 32.7\% & \cellcolor{yellow!25}83.5\% \\
+        \hline
+        LeBron James & \cellcolor{yellow!25}27.0 & \cellcolor{green!25}7.4 & 7.5 & \cellcolor{yellow!25}1.5 & 0.7 & \cellcolor{yellow!25}50.6\% & \cellcolor{green!25}34.9\% & 73.7\% \\
+        \hline
+        Kareem Abdul-Jabbar & 24.6 & 3.6 & \cellcolor{yellow!25}11.2 & 0.9 & \cellcolor{green!25}2.6 & \cellcolor{green!25}55.9\% & 5.6\% & 72.1\% \\
+        \hline
+        Kobe Bryant & 25.0 & 4.7 & 5.2 & 1.4 & 0.5 & 44.7\% & \cellcolor{yellow!25}32.9\% & \cellcolor{green!25}83.7\% \\
+        \hline
+        Bill Russell & 15.1 & 4.3 & \cellcolor{green!25}22.5 & \ac{N/A} & \ac{N/A} & 44.0\% & \ac{N/A} & 56.1\% \\
+        \hline
+    \end{tabular}
+    \caption{Comparação de Estatísticas (Verde = 1º, Amarelo = 2º)}
+    \label{tab:stats_comparacao_cores}
+\end{table}
+
+\begin{table}[h]
+    \centering
+    \renewcommand{\arraystretch}{1.2}
+    \setlength{\tabcolsep}{2pt} % Reduzi para 2pt para caberem todas as colunas
+    \begin{tabular}{|l|c|c|c|c|c|c|c|c|c|}
+        \hline
+        \textbf{Jogador} & \textbf{PTS} & \textbf{AST} & \textbf{REB} & \textbf{ROU} & \textbf{ABA} & \textbf{Chips} & \textbf{\ac{FMVP}} & \textbf{MVPs} & \textbf{Stars} \\
+        \hline
+        Michael Jordan & 32 292 & 5 633 & 6 672 & \cellcolor{green!25}2 514 & 893 & \cellcolor{yellow!25}6 & \cellcolor{green!25}6 & \cellcolor{yellow!25}5 & 14 \\
+        \hline
+        LeBron James* & \cellcolor{green!25}42 237 & \cellcolor{green!25}11 610 & 11 746 & \cellcolor{yellow!25}2 348 & \cellcolor{yellow!25}1 151 & 4 & \cellcolor{yellow!25}4 & 4 & \cellcolor{green!25}21 \\
+        \hline
+        Kareem Abdul-Jabbar & \cellcolor{yellow!25}38 387 & 5 660 & \cellcolor{yellow!25}17 440 & 1 160 & \cellcolor{green!25}3 189 & \cellcolor{yellow!25}6 & 2 & \cellcolor{green!25}6 & \cellcolor{yellow!25}19 \\
+        \hline
+        Kobe Bryant & 33 643 & \cellcolor{yellow!25}6 306 & 7 047 & 1 944 & 640 & 5 & 2 & 1 & 18 \\
+        \hline
+        Bill Russell & 14 522 & 4 100 & \cellcolor{green!25}21 620 & \ac{N/A} & \ac{N/A} & \cellcolor{green!25}11 & \ac{N/A} & \cellcolor{yellow!25}5 & 12 \\
+        \hline
+    \end{tabular}
+    \caption{Comparação de Totais, Títulos e Prémios}
+    \label{tab:stats_premios_completa}
+    \footnotesize{*Números de LeBron James continuam a subir. Stars = All-Stars.}
+\end{table}
+
+Ao analisarmos reparamos que Michael Jordan, reconhecido como o pontuador supremo, supera LeBron James na média de pontos por jogo (\ac{PPG}) e na eficácia da linha de lance livre (\ac{FT}), com uma vantagem considerável de 83.5\% contra 73.7\%. Defensivamente, Jordan também leva a melhor na média de roubos de bola (\ac{SPG}), demonstrando a sua agressividade no perímetro.
+Por outro lado, LeBron James, valendo-se da sua longevidade e perfil de jogador "híbrido", domina nas categorias de volume e eficiência geral de campo. LeBron ganha a Jordan na percentagem de lançamento de campo (\ac{FG}) e na percentagem de triplos (\ac{3P}), ainda que por margens curtas. A maior discrepância reside no jogo coletivo e físico: LeBron possui vantagens significativas no total e média de assistências (\ac{APG}) e ressaltos (\ac{RPG}), reflexo da sua capacidade de controlar o ritmo de jogo e atuar em múltiplas posições. Em suma, estatisticamente, Jordan foi um finalizador mais letal, enquanto LeBron apresenta-se como um criador de jogo mais completo.
+Por outro lado, Lebron James excede a Michael Jordan a quase todos os totais de carreira o que, infelizmente para Lebron, apenas representa a sua resiliência durante a sua carreira de 23 anos (no ano da criação deste documento).
+Para a maioria dos fãs, aqui é onde acaba o debate, falam de alguns momentos iconicos (dois tricampeonato de Jordan ou a vitória de Lebron depois de estar a perder nas finais 3-1 para a melhor equipa de sempre) e acaba aqui, mas há muito mais que precisa de ser desempacotado, antão vamos a isso!
+\clearpage
+
+\section{Estatísticas Avançadas}
+Aqui estão algumas estatísticas avançadas de ambos \ac{MJ} e \ac{LBJ}, com isto podemos observar várias proezas e comparar melhor a eficiência de cada jogador em diferentes casos. Na tabela estão representadas estas estatísticas de cada jogador (a descrição de cada estatística está na secção dos acrónimos): \ac{PER}, \ac{WS48}, \ac{OBPM}, \ac{DBPM}, \ac{VORP}, \ac{TS}.
+
+\begin{table}[h]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \setlength{\tabcolsep}{12pt}
+    \begin{tabular}{|l|c|c|}
+        \hline
+        \textbf{Estatística} & \textbf{Michael Jordan} & \textbf{LeBron James} \\
+        \hline
+        \textbf{\ac{PER}} & \cellcolor{green!25}27.9 & 26.9 \\
+        \hline
+        \textbf{\ac{WS48}} & \cellcolor{green!25}.250 & .221 \\
+        \hline
+        \textbf{\ac{OBPM}} & \cellcolor{green!25}7.2 & 6.9 \\
+        \hline
+        \textbf{\ac{DBPM}} & \cellcolor{green!25}2.0 & 1.7 \\
+        \hline
+        \textbf{\ac{VORP}} & \cellcolor{green!25}7.74 & 7.49 \\
+        \hline
+        \textbf{\ac{TS}} & 56.9\% & \cellcolor{green!25}59.0\% \\
+        \hline
+    \end{tabular}
+    \caption{Comparação de Estatísticas Avançadas de Carreira}
+    \label{tab:advanced_stats_vertical}
+\end{table}
+
+Como podemos ver, Jordan supera em quase todas as estatísticas avançadas o que nos diz que, geralmente, Michael Jordan é o melhor jogador de basquete mas olhando bem para os números, é realmente peculiar o quão perto está James de Michael. Mas isto nem está a pôr em questão os prémios de cada jogador, o que, tirando opiniões e favoritismos, indica-nos que Michael é o MELHOR jogador, mas isso não significa que ele seja o maior. Precisamos de estudar mais profundamente...
+\clearpage
+
+\section{Maior! Não melhor}
+Não podemos ter um debate do maior do mundo sem discutir os feitos e prémios de cada jogador, números podem ser bonitos e é verdade que eles nunca mentem, mas eles também não têm todo o contexto. Por isso é que, por exemplo, James Harden, um jogador que passou meia decada a ter das melhores estatísticas da história da \ac{NBA}, várias pessoas não o consideram MAIOR do que outros jogadores com piores números ofencivos.\\ Então comparando com o que vimos na secção anterior, Michael Jordan supera lebron nos campeonatos e \ac{MVP}s o que também se pode considerar como fatores de longevidade. Também já foi dito que Lebron bateu o recorde de pontos o que é um enorme feito, mas enquanto Lebron jogou durante 23 anos, Michael apenas jogou durante 15 anos! O que noss indica que Lebron está sempre um passo atrás de Jordan.\\ Se \ac{LBJ} quer passar Michael nesta "corrida", ela tem de se tornar numa maratona, isto porque se ele continuar a jogar e jogar, e os números aumentarem e aumentarem, pode ser muito difícil determinar realmente quem é o maior jogador de todos os tempos...
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imagens/mjdunk.jpg}
+        \caption{Michael na competição de afundanços}
+        \label{fig:mjdunk}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.45\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{imagens/broncold.jpg}
+        \caption{Lebron em 2018}
+        \label{fig:lbjcold}
+    \end{subfigure}
+    \caption{}
+    \label{fig:Bill e o trofeu}
+\end{figure}
+
+\section{Haverá uma chance?}
+Quero começar esta seção com este ditado do filósofo Lao Tzu: "A chama que arde o dobro, aguenta a metade do seu tempo", este ótimo ditado diz-nos que, em tudo, podes ter eficácia e longevidade, mas não ambos. No mundo do basquete, é como ser excecional ou ter uma carreira longa. Michael Jordan, nos poucos anos em que ele jogou, teve uma chama violentamente brilhante, mas não durou tanto. Se houvesse uma chama que brilhasse, vamos dizer, 95\% da chama de Michael e durasse muito, muito mais, a certo ponto seriamos obrigados a aceitar que esta chama supera a de Jordan, a chama sendo Lebron James. Como vimos anteriormente, Lebron encontra-se, para muitos ainda, um passo atrás de Michael, então quantos mais anos e prémios terá Lebron de ganhar até ele se tornar o verdadeiro maior jogador de todos os tempos.
+Aqui está um gráfico que avalia a excelência de \ac{MJ} e \ac{LBJ} ao longo dos anos. No eixo das abcissas temos o número de anos que o jogador jogou e no eixo ordenadas o número de pontos, assistências e ressaltos combinados (\autoref{fig:graf})
+
+\begin{figure}[h]
+\center
+\includegraphics[height=120pt]{imagens/long.png}
+\caption{Longevidade de \ac{MJ} e \ac{LBJ}}
+\label{fig:graf}
+\end{figure}
+\clearpage
+
+\section{Conclusão}
+
+É aqui que podemos acabar o nosso debate. "Mas então quem é verdadeiramente o maior jogador de todos os tempos?". Bom, depende do que a pessoa diz ser mais relevante... Não existe nenhuma resposta concreta, como dito no início do capítulo, o debate é muito subjetivo. Se achares que longevidade é mais importante, provavelmente vais achar que Lebron é o \ac{GOAT}, se preferires excelência, tens Jordan. No final de todo o debate, és tu que escolhes quem o maior é pois não existe ninguém melhor a tudo.
+
+
+%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{Jornal sobre a História do Basquetebol em Portugal}
+
+\begin{multicols}{2}
+
+\section*{\LARGE Origem do Basquetebol em Portugal (1913)}
+
+
+A introdução do basquetebol no território português ocorreu em 1913, através do professor suíço de Educação Física Rodolfo Horney. A primeira prova inter-regional foi disputada em 1922 entre Lisboa, Porto e Coimbra, com esta última cidade a conquistar o troféu.Em 1927, na cidade do Porto, foi oficialmente fundada a \ac{FPB}, marco decisivo na estruturação e desenvolvimento da modalidade.
+
+
+\section*{\LARGE Fundação das Ligas Nacionais (1932–1954)}
+
+A época de 1932/33 marcou a criação do primeiro Campeonato Nacional Masculino, garantindo uma competição regular e estruturada no país. O basquetebol feminino daria um importante salto em 1954 com a criação da Liga Feminina, reforçando a visibilidade e o impacto da modalidade entre as mulheres.
+
+\begin{tcolorbox}[colback=yellow!10,colframe=orange!60,title=Curiosidade histórica]
+A primeira equipa campeã nacional masculina foi o Sport Clube Conimbricense.  
+Na Liga Feminina, o Belenenses conquistou o primeiro título.
+\end{tcolorbox}
+
+\section*{\LARGE Seleção Nacional Masculina}
+
+A seleção masculina realizou o seu primeiro jogo internacional em 1931, defrontando a França.  
+Desde então, Portugal participou quatro vezes no Campeonato Europeu de Basquetebol:
+
+\begin{itemize}
+    \item 1951 — Estreia nas fases finais europeias.
+    \item 2007 — Melhor classificação de sempre: 9.º lugar.
+    \item 2011 — Terminou em 21.º lugar.
+    \item 2025 — Regresso às competições de topo após 14 anos.
+\end{itemize}
+
+
+\section*{\LARGE Primeiros Passos da Seleção Feminina}
+
+O percurso internacional começou com:
+
+\begin{itemize}
+    \item 1965 — Primeiro jogo internacional particular, frente ao Brasil.
+    \item 1980 — A Seleção Sub-16 participou na qualificação do Europeu, marco da formação.
+    \item 2025 — Estreia histórica da seleção sénior feminina no EuroBasket.
+\end{itemize}
+
+
+\section*{\LARGE Portugueses Pelo Mundo}
+
+\subsection*{Ticha Penicheiro – A Pioneira}
+
+Ticha Penicheiro tornou-se a primeira portuguesa a jogar na WNBA, onde alcançou enorme sucesso e se afirmou como uma das bases mais icónicas da história da liga.
+
+\subsection*{Neemias Queta – O Primeiro Português na NBA}
+
+\begin{wrapfigure}{L}{0.45\columnwidth}
+    \vspace{-10pt}
+    \includegraphics[width=0.45\columnwidth]{imagens/nemi.jpg}
+    \caption*{\footnotesize Neemias Queta com o troféu da NBA}
+    \vspace{-5pt}
+\end{wrapfigure}
+
+Neemias Queta fez história ao tornar-se o primeiro português a jogar na NBA.  
+Atualmente representa os Boston Celtics, sendo um dos nomes mais promissores do basquetebol nacional.
+
+\begin{tcolorbox}[colback=yellow!10,colframe=black!50,title=Curiosidade]
+Neemias Queta é o primeiro português campeão da NBA, tendo conquistado o título pelos Boston Celtics.
+\end{tcolorbox}
+
+\end{multicols}
+\clearpage
+
+
+%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\chapter{Mulheres no Desporto: O Basquetebol Feminino}
+
+
+
+\section{O Início do Basquetebol Feminino}
+
+O basquetebol feminino apareceu quase ao mesmo tempo que o masculino (1891), mas teve um percurso diferente. No início, Senda Berenson adaptou as regras nos \ac{EUA}, limitando o drible e o contacto físico, porque se achava que o jogo normal era "demasiado cansativo" para as mulheres.
+
+A grande mudança aconteceu no século XX. A entrada da modalidade nos Jogos Olímpicos de 1976 foi o primeiro passo importante para a aceitação mundial. Mais tarde, a criação da WNBA em 1996 tornou o desporto profissional nos \ac{EUA} e influenciou o aparecimento de ligas fortes na Europa e na Austrália. Hoje, o jogo é intenso, evoluído taticamente e joga-se com as mesmas regras dos homens.
+
+\section{Grandes Nomes do Basquetebol Femenino}
+
+A história do basquetebol faz-se com atletas que marcaram épocas diferentes através das suas características únicas.
+
+Nos anos 90, Lisa Leslie trouxe o domínio físico e ficou famosa por ser a primeira mulher a afundar num jogo oficial da \ac{WNBA}. Mais tarde, Diana Taurasi e Sue Bird definiram a liga durante quase duas décadas, destacando-se pela longevidade e pelos vários títulos conquistados.
+
+Atualmente, jogadoras como Caitlin Clark e Sabrina Ionescu mudaram o foco do jogo para o lançamento de três pontos e para a capacidade de marcar muitos pontos por partida.
+
+Neste grupo está também Ticha Penicheiro. A portuguesa não se destacou pelos pontos, mas sim pelas assistências. A sua criatividade e visão de jogo colocaram-na entre as melhores da história da WNBA na arte de passar a bola.
+\section{O Futuro}
+
+Mesmo com a qualidade que se vê em campo, o basquetebol feminino ainda enfrenta dificuldades. A discussão hoje já não é só sobre "poder jogar", mas sobre ter salários mais justos e mais visibilidade.
+
+Vive-se agora um momento de mudança. Há cada vez mais pessoas a ver os jogos e as marcas começam a perceber que apostar nestas atletas traz retorno financeiro. O grande desafio para o futuro é manter este crescimento, para que a estrutura profissional seja sólida em vários continentes, e não apenas nos EUA ou nos grandes clubes europeus.
+
+
+
+
+\chapter{Conclusões}
+\label{chap.conclusao}
+Com a realização deste trabalho, foi possível compreender a evolução do basquetebol desde a sua criação por James Naismith em 1891 até se tornar um fenómeno global. Analisámos como figuras icónicas transformaram o desporto: Michael Jordan globalizou a NBA, Allen Iverson trouxe a cultura urbana e Stephen Curry revolucionou a tática com a "revolução dos triplos".
+
+A nível nacional, concluímos que o basquetebol português vive um momento histórico de crescimento. Desde a introdução da modalidade em 1913 até à atualidade, o progresso é evidente, destacando-se o feito inédito de Neemias Queta ao sagrar-se campeão da NBA e o regresso da seleção nacional aos grandes palcos europeus.
+
+Por fim, o trabalho destacou a afirmação do basquetebol feminino. A modalidade evoluiu do domínio físico e tático das décadas passadas para a atual era dos lançamentos de longa distância. É neste contexto de elite que se destaca Ticha Penicheiro, que garantiu o seu lugar na história não pelos pontos, mas pela criatividade e visão de jogo que a tornaram uma lenda na WNBA.
+
+Em suma, o basquetebol é um desporto que se adapta aos novos tempos, garantindo que continua a ser competitivo e relevante no panorama desportivo mundial.
+
+\chapter*{Contribuições dos autores}
+DDSFF-capítulo 1,4 e 5 e conclusões.
+\\
+MABO-capitulo 2 e 3, agradecimentos, resumo, introdução e acrónimos.
+
+\vspace{10pt}
+Percentagem de contribuição de cada autor: \textbf {DDSFF} 50\%, \textbf {MABO} 50\%\\
+
+\vspace{10pt}
+\textbf{Repositório GitHub:} \repo
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\chapter*{Acrónimos}
+\begin{acronym}
+\acro{EUA}[EUA]{Estados Unidos da América}
+\acro{FPB}[FPB]{Federação Portuguesa de Basquetebol}
+\acro{FIBA}[FIBA]{Federação Internacional de Basquetebol}
+\acro{WNBA}[WNBA]{Women's National Basketball Association}
+\acro{NBA}[NBA]{National Basketball Association}
+\acro{YMCA}[YMCA]{Young Men's Christian Association}
+\acro{MJ}[MJ]{Michael Jordan}
+\acro{MVP}[MVP]{Most Valuable Player(Melhor jogador durante o ano)}
+\acro{GOAT}[GOAT]{Greatest Of All Time (Maior de todos os tempos)}
+\acro{LBJ}[LBJ]{Lebron James}
+\acro{PPG}[PPG]{Points Per Game (Pontos por Jogo)}
+\acro{APG}[APG]{Assists Per Game (Assistências por Jogo)}
+\acro{RPG}[RPG]{Rebounds Per Game (Ressaltos por Jogo)}
+\acro{SPG}[SPG]{Steals Per Game (Roubos de bola por Jogo)}
+\acro{BPG}[BPG]{Blocks Per Game (Abafos por Jogo)}
+\acro{FG}[FG\%]{Field Goal Percentage (Percentagem de Lançamento de Campo)}
+\acro{3P}[3P\%]{3-Point Percentage (Percentagem de Triplo)}
+\acro{FT}[FT\%]{Free Throw Percentage (Percentagem de Lance Livre)}
+\acro{FMVP}[FMVP]{Finals Most Valuable Player (MVP das Finais)}
+\acro{N/A}[N/A]{Not Available(Não disponível)}
+\acro{PER}[PER]{Player Efficiency Rating (Classificação da produtividade global por minuto)}
+\acro{WS48}[WS/48]{Win Shares Per 48 Minutes (Vitórias contribuídas por cada 48 minutos em campo)}
+\acro{OBPM}[OBPM]{Offensive Box Plus/Minus (Eficiência geral ofenciva)}
+\acro{DBPM}[DBPM]{Defensive Box Plus/Minus (Eficiência geral defenciva)}
+\acro{VORP}[VORP]{Value Over Replacement Player (Valor total contribuído por minuto)}
+\acro{TS}[TS\%]{True Shooting Percentage (Eficiência real ajustada para triplos e lances livres)}
+\acro{MABO}[MABO]{Marco António Borges Oliveira}
+\acro{DDSFF}[DDSFF]{Daniel dos Santos Faria Fernandes}
+\end{acronym}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\printbibliography
+
+\end{document}

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Sacramento Kings - Perfil Completo</title>
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/style.css"> 
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.0.2/dist/leaflet.css">
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.6/js/bootstrap.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.0.2/dist/leaflet.js"></script>
+
+    <style>
+        .navbar-espn { background-color: #ff0000; border: none; min-height: 50px; }
+        .navbar-espn .navbar-brand { color: white !important; font-weight: bold; font-style: italic; text-transform: uppercase; }
+        .navbar-espn .nav > li > a { color: white !important; font-weight: bold; text-transform: uppercase; font-size: 13px; }
+        body { padding-top: 80px; background-color: #ffffff; color: #333; }
+        
+        .team-header-flex { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 1px solid #eee; }
+        .team-info-left { display: flex; align-items: center; }
+        .team-logo-main { width: 70px; margin-right: 20px; }
+        .championships-badge { text-align: right; }
+        .championships-count { font-size: 32px; font-weight: bold; color: #5A2D81; line-height: 1; }
+        .championships-label { font-size: 11px; text-transform: uppercase; color: #999; font-weight: bold; }
+
+        .stats-bar { background-color: #f8f9fa; border-radius: 4px; padding: 15px; margin-bottom: 30px; display: flex; justify-content: space-around; border: 1px solid #eee; }
+        .stat-item { text-align: center; }
+        .stat-value { font-size: 20px; font-weight: bold; display: block; }
+        .stat-label { font-size: 11px; color: #777; text-transform: uppercase; }
+
+        .roster-table thead th { font-size: 11px; text-transform: uppercase; color: #555; border-bottom: 2px solid #ddd !important; }
+        .roster-table tbody td { vertical-align: middle !important; font-size: 13px; border-top: 1px solid #eee !important; }
+        .player-headshot { width: 40px; height: 40px; border-radius: 50%; margin-right: 10px; background-color: #f0f0f0; object-fit: cover; }
+        .player-name { font-weight: bold; color: #5A2D81; text-decoration: none; }
+        
+        .section-title { font-weight: bold; text-transform: uppercase; font-size: 16px; margin-bottom: 15px; border-bottom: 2px solid #5A2D81; display: inline-block; padding-bottom: 3px; }
+        .arena-map { height: 350px; width: 100%; border: 1px solid #ddd; border-radius: 4px; }
+
+        .btn-convert { margin-left: 8px; border-radius: 50%; color: #5A2D81; border: 1px solid #ddd; padding: 2px 6px; transition: 0.3s; }
+        .btn-convert:hover { background-color: #5A2D81; color: white; border-color: #5A2D81; }
+        .unit-converted { color: #5A2D81; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-fixed-top navbar-espn">
+        <div class="container">
+            <div class="navbar-header"><a class="navbar-brand" href="../index.html">VOSSA LEAGUE</a></div>
+            <div class="collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li><a href="../index.html">Início</a></li>
+                    <li><a href="../standings.html">Standings</a></li>
+                    <li><a href="../leaders.html">League Leaders</a></li>
+                    <li class="active"><a href="../equipas.html">Equipas</a></li>
+                    <li><a href="../about.html">About</a></li> 
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="team-header-flex">
+            <div class="team-info-left">
+                <img src="../images/kings.png" alt="Kings" class="team-logo-main">
+                <h1 style="font-weight: bold; margin: 0;">Sacramento Kings</h1>
+            </div>
+            <div class="championships-badge">
+                <span class="championships-count">1</span><br>
+                <span class="championships-label">NBA Championship (1951)</span>
+            </div>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item"><span class="stat-value">46-36</span><span class="stat-label">W-L (Last Season)</span></div>
+            <div class="stat-item"><span class="stat-value">116.5</span><span class="stat-label">Points Per Game</span></div>
+            <div class="stat-item"><span class="stat-value">114.8</span><span class="stat-label">Opp Points PG</span></div>
+            <div class="stat-item"><span class="stat-value">+1.7</span><span class="stat-label">Point Diff</span></div>
+            <div class="stat-item"><span class="stat-value">24-17</span><span class="stat-label">Home Record</span></div>
+        </div>
+
+        <div class="row" style="margin-bottom: 40px;">
+            <div class="col-md-6">
+                <h3 class="section-title">Figuras Históricas</h3>
+                <div class="list-group">
+                    <div class="list-group-item"><h4>Oscar Robertson</h4><p>Lenda dos Royals (franquia original), mestre do triplo-duplo.</p></div>
+                    <div class="list-group-item"><h4>Chris Webber</h4><p>Líder do icónico "Greatest Show on Court" dos anos 2000.</p></div>
+                    <div class="list-group-item"><h4>Mitch Richmond</h4><p>"The Rock", um dos maiores pontuadores da história da equipa.</p></div> 
+                    <div class="list-group-item"><h4>Peja Stojaković</h4><p>Um dos melhores atiradores europeus a passar pela NBA.</p></div> 
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h3 class="section-title">Golden 1 Center</h3>
+                <div id="kingsMap" class="arena-map"></div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="section-title">Team Roster (2024-25)</h3>
+                <div class="table-responsive">
+                    <table class="table roster-table">
+                        <thead>
+                            <tr><th>NAME</th><th>POS</th><th>NUM</th><th class="text-right">HT / WT (ft/lbs)</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><img src="../images/players/western/fox.png" class="player-headshot"><a href="#" class="player-name">De'Aaron Fox</a></td><td>G</td><td>5</td><td class="text-right"><span class="units">6' 3", 185 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/sabonis.png" class="player-headshot"><a href="#" class="player-name">Domantas Sabonis</a></td><td>C</td><td>10</td><td class="text-right"><span class="units">6' 10", 240 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/derozan.png" class="player-headshot"><a href="#" class="player-name">DeMar DeRozan</a></td><td>F</td><td>10</td><td class="text-right"><span class="units">6' 6", 220 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/murray1.png" class="player-headshot"><a href="#" class="player-name">Keegan Murray</a></td><td>F</td><td>13</td><td class="text-right"><span class="units">6' 8", 215 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/monk.png" class="player-headshot"><a href="#" class="player-name">Malik Monk</a></td><td>G</td><td>0</td><td class="text-right"><span class="units">6' 3", 200 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/huerter.png" class="player-headshot"><a href="#" class="player-name">Kevin Huerter</a></td><td>G</td><td>9</td><td class="text-right"><span class="units">6' 7", 198 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/ellis.png" class="player-headshot"><a href="#" class="player-name">Keon Ellis</a></td><td>G</td><td>23</td><td class="text-right"><span class="units">6' 3", 175 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/lyles.png" class="player-headshot"><a href="#" class="player-name">Trey Lyles</a></td><td>F</td><td>41</td><td class="text-right"><span class="units">6' 9", 234 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/len.png" class="player-headshot"><a href="#" class="player-name">Alex Len</a></td><td>C</td><td>25</td><td class="text-right"><span class="units">7' 0", 250 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/carter.png" class="player-headshot"><a href="#" class="player-name">Devin Carter</a></td><td>G</td><td>22</td><td class="text-right"><span class="units">6' 2", 193 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/mclaughlin.png" class="player-headshot"><a href="#" class="player-name">Jordan McLaughlin</a></td><td>G</td><td>11</td><td class="text-right"><span class="units">5' 11", 185 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                            <tr><td><img src="../images/players/western/robinson.png" class="player-headshot"><a href="#" class="player-name">Orlando Robinson</a></td><td>C</td><td>15</td><td class="text-right"><span class="units">6' 10", 235 lbs</span> <button class="btn btn-default btn-xs btn-convert"><span class="glyphicon glyphicon-refresh"></span></button></td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var map = new L.Map("kingsMap", {center: [38.5802, -121.4997], zoom: 15});
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png").addTo(map);
+        var icone = L.icon({ iconUrl: '../images/kings.png', iconSize: [40, 40], iconAnchor: [20, 40] });
+        L.marker([38.5802, -121.4997], {icon: icone}).addTo(map).bindPopup("<b>Golden 1 Center</b>").openPopup();
+    </script>
+
+    <script src="../js/convert.js"></script>
+
+</body>
+</html>
